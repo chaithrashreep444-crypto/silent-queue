@@ -2,10 +2,12 @@
 import axios from 'axios';
 import { io } from 'socket.io-client';
 import { translations } from '../i18n/translations';
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
 const socket = io(API_URL);
-export default function CustomerView({ lang, setLang }) {
-  const t = translations[lang];
+
+export default function CustomerView({ lang = 'en', setLang }) {
+  const t = translations?.[lang] || translations?.en || {};
   const [shops, setShops] = useState([]);
   const [activeNav, setActiveNav] = useState('token');
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -16,67 +18,75 @@ export default function CustomerView({ lang, setLang }) {
   const [customerName, setCustomerName] = useState('');
   const [myToken, setMyToken] = useState(null);
   const [error, setError] = useState('');
+
   useEffect(() => {
-    axios.get(`${API_URL}/api/shops`).then((res) => {
-      setShops(res.data);
-      const path = window.location.pathname.match(/\/shop\/([^/]+)\/?$/);
-      let ref = new URLSearchParams(window.location.search).get('shopId');
-      if (path) {
-        try { ref = decodeURIComponent(path[1]); } catch { ref = path[1]; }
-      }
-      const linked = ref && res.data.find(
-        (s) => s.id === ref || s.code.toUpperCase() === ref.toUpperCase()
-      );
-      if (linked) {
-        setSelectedShopId(linked.id);
-      } else if (path) {
-        setError('This shop link is not recognised. Choose your centre from the list.');
-      } else if (res.data.length > 0) {
-        setSelectedShopId(res.data[0].id);
-      }
-    }).catch(() => setError('Cannot connect to backend server on port 5000.'));
+    axios
+      .get(`${API_URL}/api/shops`)
+      .then((res) => {
+        const list = Array.isArray(res.data) ? res.data : [];
+        setShops(list);
+        const params = new URLSearchParams(window.location.search);
+        const qrShop = params.get('shopId');
+        if (qrShop && list.some((s) => s.id === qrShop)) {
+          setSelectedShopId(qrShop);
+        } else if (list.length > 0) {
+          setSelectedShopId(list[0].id);
+        }
+      })
+      .catch(() => setError('Cannot connect to backend server.'));
   }, []);
+
   useEffect(() => {
     if (!selectedShopId) return;
     socket.emit('join:shop', selectedShopId);
-    axios.get(`${API_URL}/api/shops/${selectedShopId}/queue`).then((res) => setQueueData(res.data));
-    const savedRef = localStorage.getItem(`sq_ref_${selectedShopId}`);
-    
-    if (savedRef) {
-      setCustomerRef(savedRef);
-          axios.get(`${API_URL}/api/shops/${selectedShopId}/queue`).then((res) => setQueueData(res.data));
+
+    axios
+      .get(`${API_URL}/api/shops/${selectedShopId}/queue`)
+      .then((res) => setQueueData(res.data))
+      .catch(() => {});
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('new') === '1') {
       localStorage.removeItem(`sq_ref_${selectedShopId}`);
       params.delete('new');
       const nextQuery = params.toString();
-      window.history.replaceState({}, '', `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}`);
-    }
-
-    const savedRef = localStorage.getItem(`sq_ref_${selectedShopId}`);
-
-      axios.get(`${API_URL}/api/shops/${selectedShopId}/tokens/lookup/${savedRef}`)
-        .then((res) => setMyToken(res.data))
-        .catch(() => setMyToken(null));
-    } else {
+      window.history.replaceState(
+        {},
+        '',
+        `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}`
+      );
       setMyToken(null);
+      setCustomerRef('');
+      setCustomerName('');
+    } else {
+      const savedRef = localStorage.getItem(`sq_ref_${selectedShopId}`);
+      if (savedRef) {
+        setCustomerRef(savedRef);
+        axios
+          .get(`${API_URL}/api/shops/${selectedShopId}/tokens/lookup/${encodeURIComponent(savedRef)}`)
+          .then((res) => setMyToken(res.data))
+          .catch(() => setMyToken(null));
+      } else {
+        setMyToken(null);
+      }
     }
+
     const handleUpdate = (updatedMetrics) => {
+      if (!updatedMetrics) return;
       setQueueData(updatedMetrics);
       setMyToken((prev) => {
         if (!prev) return null;
-        const activeMatch = [...updatedMetrics.serving, ...updatedMetrics.waiting].find((item) => item.id === prev.id);
-        if (activeMatch) return activeMatch;
-        axios.get(`${API_URL}/api/shops/${selectedShopId}/tokens/lookup/${prev.customer_ref}`)
-          .then((r) => setMyToken(r.data))
-          .catch(() => {});
-        return prev;
+        const servingList = Array.isArray(updatedMetrics.serving) ? updatedMetrics.serving : [];
+        const waitingList = Array.isArray(updatedMetrics.waiting) ? updatedMetrics.waiting : [];
+        const activeMatch = [...servingList, ...waitingList].find((item) => item.id === prev.id);
+        return activeMatch || prev;
       });
     };
+
     socket.on('queue:updated', handleUpdate);
     return () => socket.off('queue:updated', handleUpdate);
   }, [selectedShopId]);
+
   const handleRequestToken = async (e) => {
     e.preventDefault();
     setError('');
@@ -85,29 +95,30 @@ export default function CustomerView({ lang, setLang }) {
         customerRef,
         customerName
       });
-      localStorage.setItem(`sq_ref_${selectedShopId}`, res.data.token.customer_ref);
-      setMyToken(res.data.token);
+      if (res.data?.token?.customer_ref) {
+        localStorage.setItem(`sq_ref_${selectedShopId}`, res.data.token.customer_ref);
+      }
+      setMyToken(res.data?.token || null);
     } catch (err) {
       setError(err.response?.data?.error || 'Unable to generate token');
     }
   };
-  const handleUseAnotherSlip = () => {
-  if (selectedShopId) {
-    localStorage.removeItem(`sq_ref_${selectedShopId}`);
-  }
-  setMyToken(null);
-  setCustomerRef('');
-  setCustomerName('');
-  setError('');
-};
 
-  const peopleAheadOfMe = myToken && queueData
-    ? queueData.waiting.findIndex((item) => item.id === myToken.id)
-    : -1;
-  const myEstimate = queueData?.waiting.find((item) => item.id === myToken?.id)?.estimatedWaitMins;
-  const metric = queueData?.stats.serviceMetric;
-  const remoteDisabled = Number(queueData?.shop?.allow_remote_registration) === 0;
-  const isShopOpen = (s) => Number(s.is_open) === 1 || s.is_open === true;
+  const handleUseAnotherSlip = () => {
+    if (selectedShopId) {
+      localStorage.removeItem(`sq_ref_${selectedShopId}`);
+    }
+    setMyToken(null);
+    setCustomerRef('');
+    setCustomerName('');
+    setError('');
+  };
+
+  const servingList = Array.isArray(queueData?.serving) ? queueData.serving : [];
+  const waitingList = Array.isArray(queueData?.waiting) ? queueData.waiting : [];
+  const peopleAheadOfMe = myToken ? waitingList.findIndex((item) => item.id === myToken.id) : -1;
+  const isShopOpen = (s) => Number(s?.is_open) === 1 || s?.is_open === true;
+
   const filteredShops = shops.filter((s) => {
     const open = isShopOpen(s);
     if (statusFilter === 'OPEN' && !open) return false;
@@ -120,6 +131,9 @@ export default function CustomerView({ lang, setLang }) {
       (s.category || '').toLowerCase().includes(q)
     );
   });
+
+  const hasActiveToken = myToken && ['WAITING', 'SERVING'].includes(myToken.status);
+
   return (
     <div className="polaris-shell">
       <aside className="polaris-sidebar">
@@ -140,89 +154,91 @@ export default function CustomerView({ lang, setLang }) {
           </button>
         </div>
         <div className="polaris-side-footer">
-          <small>{t.subtitle}</small>
+          <small>{t.subtitle || 'Virtual queue'}</small>
         </div>
       </aside>
+
       <main className="polaris-main">
         <div className="polaris-header">
-          <h1>{t.appTitle}</h1>
+          <h1>{t.appTitle || 'Silent Queue'}</h1>
           <div className="polaris-header-actions">
             <select
               className="polaris-mini-select"
               value={selectedShopId}
-              onChange={(e) => { setSelectedShopId(e.target.value); setError(''); }}
+              onChange={(e) => setSelectedShopId(e.target.value)}
             >
-              {!selectedShopId && <option value="">Select a centre</option>}
               {shops.map((s) => (
                 <option key={s.id} value={s.id}>
                   {lang === 'kn' && s.name_kn ? s.name_kn : s.name} ({s.code})
                 </option>
               ))}
             </select>
-            <button
-              type="button"
-              className="polaris-btn-primary"
-              onClick={() => setLang(lang === 'en' ? 'kn' : 'en')}
-            >
-              {lang === 'en' ? 'ಕನ್ನಡ' : 'English'}
-            </button>
+            {typeof setLang === 'function' && (
+              <button
+                type="button"
+                className="polaris-btn-primary"
+                onClick={() => setLang(lang === 'en' ? 'kn' : 'en')}
+              >
+                {lang === 'en' ? 'ಕನ್ನಡ' : 'English'}
+              </button>
+            )}
           </div>
         </div>
-        <div className="polaris-banner-ok">{t.disclaimer}</div>
+
+        {t.disclaimer && <div className="polaris-banner-ok">{t.disclaimer}</div>}
         {error && <div className="polaris-banner-err">{error}</div>}
-        {queueData?.shop?.is_paused === 1 && (
+        {Number(queueData?.shop?.is_paused) === 1 && (
           <div className="polaris-banner-err">
-            {t.pausedBanner} {queueData.shop.pause_reason || 'Short break'}
+            {t.pausedBanner || 'Queue paused:'} {queueData?.shop?.pause_reason || 'Short break'}
           </div>
         )}
+
         <div className="polaris-overview-grid">
           <div className="polaris-stats-2x2">
             <div className="polaris-card">
-              <span className="polaris-card-title">{t.currentlyServing}</span>
+              <span className="polaris-card-title">{t.currentlyServing || 'Now serving'}</span>
               <strong className="polaris-card-metric">
-                {queueData?.serving[0]?.token_number || '—'}
+                {servingList[0]?.token_number || '—'}
               </strong>
             </div>
             <div className="polaris-card">
-              <span className="polaris-card-title">{t.peopleAhead}</span>
+              <span className="polaris-card-title">{t.peopleAhead || 'People waiting'}</span>
               <strong className="polaris-card-metric">
-                {queueData ? queueData.stats.totalWaiting : 0}
+                {queueData?.stats?.totalWaiting ?? 0}
               </strong>
             </div>
             <div className="polaris-card">
-              <span className="polaris-card-title">{t.estWait}</span>
+              <span className="polaris-card-title">{t.estWait || 'Estimated wait'}</span>
               <strong className="polaris-card-metric">
-                {queueData && queueData.stats.estimatedWaitMins !== null
-                  ? `${queueData.stats.estimatedWaitMins} ${t.mins}`
+                {queueData?.stats?.estimatedWaitMins !== null && queueData?.stats?.estimatedWaitMins !== undefined
+                  ? `${queueData.stats.estimatedWaitMins} ${t.mins || 'mins'}`
                   : 'Paused'}
               </strong>
-              {metric && (
-                <small className="polaris-muted">
-                  Median {metric.medianMins} {t.mins} per person (avg {metric.averageMins}, {metric.sampleCount} samples{metric.usingDefault ? ', default time' : ''})
-                </small>
-              )}
             </div>
             <div className="polaris-card">
               <span className="polaris-card-title">Centre status</span>
               <strong className="polaris-card-metric">
-                {queueData?.shop?.is_open ? 'Open' : 'Closed'}
+                {Number(queueData?.shop?.is_open) === 1 ? 'Open' : 'Closed'}
               </strong>
             </div>
           </div>
+
           <div className="polaris-card polaris-recent-card">
-            <span className="polaris-card-title">{t.yourToken}</span>
-            {myToken && ['WAITING', 'SERVING'].includes(myToken.status) ? (
+            <span className="polaris-card-title">{t.yourToken || 'Your token'}</span>
+            {hasActiveToken ? (
               <div>
                 <strong className="polaris-card-metric">{myToken.token_number}</strong>
                 <p className="polaris-muted">
-                  {myToken.status === 'SERVING' ? t.statusServing : t.statusWaiting}
+                  {myToken.status === 'SERVING'
+                    ? (t.statusServing || 'Your turn now')
+                    : (t.statusWaiting || 'Waiting')}
                 </p>
                 {myToken.status === 'WAITING' && peopleAheadOfMe >= 0 && (
                   <p className="polaris-muted">Ahead: {peopleAheadOfMe}</p>
                 )}
               </div>
             ) : (
-              <p className="polaris-muted">{t.estimateNote}</p>
+              <p className="polaris-muted">{t.estimateNote || 'Enter your slip number below to join the queue.'}</p>
             )}
             <button
               type="button"
@@ -233,64 +249,59 @@ export default function CustomerView({ lang, setLang }) {
             </button>
           </div>
         </div>
+
         {activeNav === 'token' && (
-          myToken && ['WAITING', 'SERVING'].includes(myToken.status) ? (
+          hasActiveToken ? (
             <div className={`polaris-card ${myToken.status === 'SERVING' ? 'serving-highlight' : ''}`}>
-              <h3>{t.yourToken}: {myToken.token_number}</h3>
-              <p><strong>Status:</strong> {myToken.status === 'SERVING' ? t.statusServing : t.statusWaiting}</p>
+              <h3>{t.yourToken || 'Your token'}: {myToken.token_number}</h3>
+              <p>
+                <strong>Status:</strong>{' '}
+                {myToken.status === 'SERVING'
+                  ? (t.statusServing || 'Your turn now')
+                  : (t.statusWaiting || 'Waiting')}
+              </p>
               {myToken.status === 'WAITING' && peopleAheadOfMe >= 0 && (
                 <p><strong>People Ahead of You:</strong> {peopleAheadOfMe}</p>
               )}
-              {myToken.status === 'WAITING' && myEstimate != null && (
-                <p><strong>{t.estWait}:</strong> {myEstimate} {t.mins}</p>
-              )}
-              {myToken.source === 'REMOTE' && !myToken.is_physically_present && (
+              {myToken.source === 'REMOTE' && !myToken.is_physically_present && t.arrivalWarning && (
                 <p className="polaris-muted">{t.arrivalWarning}</p>
               )}
               <button
-              type="button"
-              className="polaris-btn-secondary"
-              style={{ marginTop: '10px' }}
-              onClick={handleUseAnotherSlip}
-            >
-              Enter another slip number
-            </button>
-            </div>
-          ) : remoteDisabled ? (
-            <div className="polaris-card polaris-section-card">
-              <h3>{lang === 'kn' ? 'ಅಂಗಡಿಯಲ್ಲಿ ಚೆಕ್-ಇನ್ ಅಗತ್ಯ' : 'On-site check-in required'}</h3>
-              <p>
-                {lang === 'kn'
-                  ? 'ಮನೆಯಿಂದ ನೋಂದಣಿ ಸ್ಥಗಿತಗೊಂಡಿದೆ. ಅಂಗಡಿಗೆ ಬಂದು ಕೌಂಟರ್‌ನಲ್ಲಿ ಟೋಕನ್ ಪಡೆಯಿರಿ.'
-                  : 'Joining from home is turned off. Visit the centre and check in at the counter to get your token.'}
-              </p>
+                type="button"
+                className="polaris-btn-secondary"
+                style={{ marginTop: '10px' }}
+                onClick={handleUseAnotherSlip}
+              >
+                Enter another slip number
+              </button>
             </div>
           ) : (
             <form onSubmit={handleRequestToken} className="polaris-card polaris-section-card">
-              <h3>{t.getToken}</h3>
+              <h3>{t.getToken || 'Request virtual token'}</h3>
               <input
                 type="text"
-                placeholder={t.refLabel}
+                placeholder={t.refLabel || 'Household Slip / Reference ID'}
                 value={customerRef}
                 onChange={(e) => setCustomerRef(e.target.value)}
                 required
               />
               <input
                 type="text"
-                placeholder={t.nameLabel}
+                placeholder={t.nameLabel || 'Name (optional)'}
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
               />
               <button
                 type="submit"
                 className="polaris-btn-primary"
-                disabled={!queueData?.shop?.accepting_tokens}
+                disabled={queueData?.shop ? Number(queueData.shop.accepting_tokens) !== 1 : false}
               >
-                {t.getToken}
+                {t.getToken || 'Request virtual token'}
               </button>
             </form>
           )
         )}
+
         {activeNav === 'centres' && (
           <div className="polaris-card polaris-table-card">
             <div className="polaris-toolbar">
@@ -314,6 +325,7 @@ export default function CustomerView({ lang, setLang }) {
                 onChange={(e) => setTableSearch(e.target.value)}
               />
             </div>
+
             <table className="polaris-table">
               <thead>
                 <tr>

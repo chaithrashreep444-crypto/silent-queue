@@ -1,0 +1,18 @@
+.sq-qr { text-align: center; }
+.sq-qr svg { max-width: 100%; height: auto; background: #fff; }
+.sq-toggle { display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 12px; }
+.sq-toggle input { width: auto; margin: 0; }
+.sq-warning { background: #fff3cd; color: #5c4400; border: 1px solid #e0b000; padding: 10px; margin-bottom: 12px; }
+.sq-link { word-break: break-all; }
+.sq-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.sq-poster { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body { background: #fff !important; }
+  body > *:not(.sq-poster) { display: none !important; }
+  .sq-poster { display: block; text-align: center; color: #000; break-inside: avoid; }
+  .sq-poster h1 { font-size: 26pt; color: #000; }
+  .sq-poster h2 { font-size: 20pt; color: #000; }
+  .sq-poster p { font-size: 16pt; }
+  .sq-poster svg { width: 130mm; height: 130mm; }
+}

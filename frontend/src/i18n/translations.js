@@ -1,0 +1,42 @@
+﻿export const translations = {
+  en: {
+    appTitle: 'Silent Queue',
+    subtitle: 'Smart Virtual Queue for Public Service Centres',
+    disclaimer: 'Queue management tool only. Not connected to government ration-card databases.',
+    selectShop: 'Select Service Centre / Ration Shop',
+    currentlyServing: 'Now Serving',
+    peopleAhead: 'People Waiting',
+    estWait: 'Estimated Wait',
+    mins: 'mins',
+    estimateNote: 'Estimate based on recent service speed and physically present visitors—not a guarantee.',
+    getToken: 'Request Virtual Token',
+    refLabel: 'Household Slip / Token Reference (No Aadhaar)',
+    nameLabel: 'Your Name (Optional)',
+    yourToken: 'Your Active Token',
+    statusWaiting: 'Waiting in Queue',
+    statusServing: 'Your Turn! Please proceed to the counter.',
+    arrivalWarning: 'Remote token reserved. Please confirm arrival with the operator within 20 minutes.',
+    pausedBanner: 'Queue temporarily paused by operator:',
+    physicalGapAlert: 'Note: Operator reported physical visitors waiting without digital tokens. Estimates adjusted.'
+  },
+  kn: {
+    appTitle: 'ಸೈಲೆಂಟ್ ಕ್ಯೂ (Silent Queue)',
+    subtitle: 'ಸಾರ್ವಜನಿಕ ಸೇವಾ ಕೇಂದ್ರಗಳ ಸ್ಮಾರ್ಟ್ ಸರತಿ ನಿರ್ವಹಣೆ',
+    disclaimer: 'ಇದು ಸರತಿ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ ಮಾತ್ರ. ಸರ್ಕಾರಿ ಪಡಿತರ ಡೇಟಾಬೇಸ್‌ಗೆ ಸಂಪರ್ಕ ಹೊಂದಿಲ್ಲ.',
+    selectShop: 'ಸೇವಾ ಕೇಂದ್ರ / ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    currentlyServing: 'ಪ್ರಸ್ತುತ ಸೇವೆ ಪಡೆಯುತ್ತಿರುವವರು',
+    peopleAhead: 'ಕಾಯುತ್ತಿರುವವರ ಸಂಖ್ಯೆ',
+    estWait: 'ಅಂದಾಜು ಕಾಯುವ ಸಮಯ',
+    mins: 'ನಿಮಿಷಗಳು',
+    estimateNote: 'ಇದು ಹಿಂದಿನ ಸೇವಾ ವೇಗವನ್ನು ಆಧರಿಸಿದ ಅಂದಾಜು ಸಮಯ ಮಾತ್ರ.',
+    getToken: 'ವರ್ಚುವಲ್ ಟೋಕನ್ ಪಡೆಯಿರಿ',
+    refLabel: 'ಕುಟುಂಬದ ಚೀಟಿ / ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ (ಆಧಾರ್ ಬೇಡ)',
+    nameLabel: 'ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)',
+    yourToken: 'ನಿಮ್ಮ ಸಕ್ರಿಯ ಟೋಕನ್',
+    statusWaiting: 'ಸರತಿಯಲ್ಲಿ ಕಾಯಲಾಗುತ್ತಿದೆ',
+    statusServing: 'ನಿಮ್ಮ ಸರದಿ ಬಂದಿದೆ! ದಯವಿಟ್ಟು ಕೌಂಟರ್‌ಗೆ ಬನ್ನಿ.',
+    arrivalWarning: 'ರಿಮೋಟ್ ಟೋಕನ್ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ನಿಗದಿತ ಸಮಯದೊಳಗೆ ಅಂಗಡಿಗೆ ಬಂದು ಹಾಜರಾತಿ ಖಚಿತಪಡಿಸಿ.',
+    pausedBanner: 'ಸೇವೆಯನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ:',
+    physicalGapAlert: 'ಗಮನಿಸಿ: ಡಿಜಿಟಲ್ ಟೋಕನ್ ಇಲ್ಲದೆ ಭೌತಿಕವಾಗಿ ಕಾಯುತ್ತಿರುವವರನ್ನು ಅಂದಾಜು ಸಮಯದಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆ.'
+  }
+};

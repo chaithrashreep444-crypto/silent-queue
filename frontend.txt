@@ -1,0 +1,3031 @@
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
+The content has been processed where comments have been removed, empty lines have been removed.
+
+================================================================
+File Summary
+================================================================
+
+Purpose:
+--------
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+
+File Format:
+------------
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  a. A separator line (================)
+  b. The file path (File: path/to/file)
+  c. Another separator line
+  d. The full contents of the file
+  e. A blank line
+
+Usage Guidelines:
+-----------------
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+
+Notes:
+------
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: **/node_modules/**, **/package-lock.json, **/.env, **/dist/**, **/build/**
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Code comments have been removed from supported file types
+- Empty lines have been removed from all files
+- Files are sorted by Git change count (files with more changes are at the bottom)
+
+
+================================================================
+Directory Structure
+================================================================
+public/
+  favicon.svg
+  icons.svg
+src/
+  assets/
+    hero.png
+    react.svg
+    vite.svg
+  i18n/
+    translations.js
+  pages/
+    AdminDashboard.jsx
+    CustomerView.jsx
+    Login.jsx
+    OperatorDashboard.jsx
+  App.css
+  App.jsx
+  index.css
+  main.jsx
+.gitignore
+.oxlintrc.json
+frontend.txt
+index.html
+package.json
+README.md
+vite.config.js
+
+================================================================
+Files
+================================================================
+
+================
+File: public/favicon.svg
+================
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+
+================
+File: public/icons.svg
+================
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+  </symbol>
+  <symbol id="discord-icon" viewBox="0 0 20 19">
+    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+  </symbol>
+  <symbol id="documentation-icon" viewBox="0 0 21 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+  </symbol>
+  <symbol id="github-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+  </symbol>
+  <symbol id="social-icon" viewBox="0 0 20 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+  </symbol>
+  <symbol id="x-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+
+================
+File: src/assets/react.svg
+================
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+
+================
+File: src/assets/vite.svg
+================
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
+
+================
+File: src/i18n/translations.js
+================
+export const translations = {
+  en: {
+    appTitle: 'Silent Queue',
+    subtitle: 'Smart Virtual Queue for Public Service Centres',
+    disclaimer: 'Queue management tool only. Not connected to government ration-card databases.',
+    selectShop: 'Select Service Centre / Ration Shop',
+    currentlyServing: 'Now Serving',
+    peopleAhead: 'People Waiting',
+    estWait: 'Estimated Wait',
+    mins: 'mins',
+    estimateNote: 'Estimate based on recent service speed and physically present visitors—not a guarantee.',
+    getToken: 'Request Virtual Token',
+    refLabel: 'Household Slip / Token Reference (No Aadhaar)',
+    nameLabel: 'Your Name (Optional)',
+    yourToken: 'Your Active Token',
+    statusWaiting: 'Waiting in Queue',
+    statusServing: 'Your Turn! Please proceed to the counter.',
+    arrivalWarning: 'Remote token reserved. Please confirm arrival with the operator within 20 minutes.',
+    pausedBanner: 'Queue temporarily paused by operator:',
+    physicalGapAlert: 'Note: Operator reported physical visitors waiting without digital tokens. Estimates adjusted.'
+  },
+  kn: {
+    appTitle: 'ಸೈಲೆಂಟ್ ಕ್ಯೂ (Silent Queue)',
+    subtitle: 'ಸಾರ್ವಜನಿಕ ಸೇವಾ ಕೇಂದ್ರಗಳ ಸ್ಮಾರ್ಟ್ ಸರತಿ ನಿರ್ವಹಣೆ',
+    disclaimer: 'ಇದು ಸರತಿ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ ಮಾತ್ರ. ಸರ್ಕಾರಿ ಪಡಿತರ ಡೇಟಾಬೇಸ್‌ಗೆ ಸಂಪರ್ಕ ಹೊಂದಿಲ್ಲ.',
+    selectShop: 'ಸೇವಾ ಕೇಂದ್ರ / ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    currentlyServing: 'ಪ್ರಸ್ತುತ ಸೇವೆ ಪಡೆಯುತ್ತಿರುವವರು',
+    peopleAhead: 'ಕಾಯುತ್ತಿರುವವರ ಸಂಖ್ಯೆ',
+    estWait: 'ಅಂದಾಜು ಕಾಯುವ ಸಮಯ',
+    mins: 'ನಿಮಿಷಗಳು',
+    estimateNote: 'ಇದು ಹಿಂದಿನ ಸೇವಾ ವೇಗವನ್ನು ಆಧರಿಸಿದ ಅಂದಾಜು ಸಮಯ ಮಾತ್ರ.',
+    getToken: 'ವರ್ಚುವಲ್ ಟೋಕನ್ ಪಡೆಯಿರಿ',
+    refLabel: 'ಕುಟುಂಬದ ಚೀಟಿ / ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ (ಆಧಾರ್ ಬೇಡ)',
+    nameLabel: 'ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)',
+    yourToken: 'ನಿಮ್ಮ ಸಕ್ರಿಯ ಟೋಕನ್',
+    statusWaiting: 'ಸರತಿಯಲ್ಲಿ ಕಾಯಲಾಗುತ್ತಿದೆ',
+    statusServing: 'ನಿಮ್ಮ ಸರದಿ ಬಂದಿದೆ! ದಯವಿಟ್ಟು ಕೌಂಟರ್‌ಗೆ ಬನ್ನಿ.',
+    arrivalWarning: 'ರಿಮೋಟ್ ಟೋಕನ್ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ನಿಗದಿತ ಸಮಯದೊಳಗೆ ಅಂಗಡಿಗೆ ಬಂದು ಹಾಜರಾತಿ ಖಚಿತಪಡಿಸಿ.',
+    pausedBanner: 'ಸೇವೆಯನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ:',
+    physicalGapAlert: 'ಗಮನಿಸಿ: ಡಿಜಿಟಲ್ ಟೋಕನ್ ಇಲ್ಲದೆ ಭೌತಿಕವಾಗಿ ಕಾಯುತ್ತಿರುವವರನ್ನು ಅಂದಾಜು ಸಮಯದಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆ.'
+  }
+};
+
+================
+File: src/pages/AdminDashboard.jsx
+================
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { io } from 'socket.io-client';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const socket = io(API_URL);
+const CATEGORY_PREFIXES = {
+  RATION_SHOP: 'FPS',
+  HOSPITAL: 'HOSP',
+  RTO: 'RTO',
+  BANK: 'BANK',
+  COLLEGE: 'COL'
+};
+const PAGE_TITLES = {
+  centres: 'Service centres',
+  monitor: 'Live queue monitor',
+  create: 'Add centre & staff',
+  staff: 'Staff accounts',
+  logs: 'Audit logs'
+};
+function buildCategoryCodeRegex(category) {
+  const prefix = CATEGORY_PREFIXES[category];
+  if (!prefix) return null;
+  return new RegExp(`^${prefix}-[A-Z0-9]{2,6}-[0-9]{2,4}$`);
+}
+function formatDateDMY(value, includeTime = false) {
+  if (!value) return '—';
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00+05:30` : value;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return value;
+  const datePart = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  }).format(date);
+  if (!includeTime) return datePart;
+  const timePart = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  }).format(date);
+  return `${datePart}, ${timePart}`;
+}
+export default function AdminDashboard({ auth }) {
+  const [data, setData] = useState({ shops: [], users: [], logs: [] });
+  const [activeNav, setActiveNav] = useState('centres');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [tableSearch, setTableSearch] = useState('');
+  const [selectedShopId, setSelectedShopId] = useState(() => sessionStorage.getItem('sq_admin_shop') || '');
+  const [liveQueue, setLiveQueue] = useState(null);
+  const [lookupRef, setLookupRef] = useState(() => sessionStorage.getItem('sq_admin_lookup') || '');
+  const [trackedToken, setTrackedToken] = useState(null);
+  const [lookupError, setLookupError] = useState('');
+  const [editingShop, setEditingShop] = useState(null);
+  const [editingUser, setEditingUser] = useState(null);
+  const [shopForm, setShopForm] = useState({
+    code: '',
+    name: '',
+    name_kn: '',
+    address: '',
+    category: 'RATION_SHOP'
+  });
+  const [userForm, setUserForm] = useState({
+    username: '',
+    password: '',
+    full_name: '',
+    role: 'OPERATOR',
+    assigned_shop_id: ''
+  });
+  const [msg, setMsg] = useState('');
+  const [shopError, setShopError] = useState('');
+  const headers = { Authorization: `Bearer ${auth.token}` };
+  const openTab = (tabName) => {
+    setActiveNav(tabName);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+  const loadData = () => {
+    axios.get(`${API_URL}/api/admin/overview`, { headers }).then((res) => {
+      setData(res.data);
+      const hasValidSelection = res.data.shops.some((s) => s.id === selectedShopId);
+      if (!hasValidSelection) {
+        const nextId = res.data.shops[0]?.id || '';
+        if (nextId) {
+          sessionStorage.setItem('sq_admin_shop', nextId);
+        } else {
+          sessionStorage.removeItem('sq_admin_shop');
+          setLiveQueue(null);
+        }
+        setSelectedShopId(nextId);
+      }
+    });
+  };
+  const fetchTrackedToken = async (targetShopId, refValue) => {
+    const clean = refValue.trim().toUpperCase();
+    if (!targetShopId || !clean) return;
+    try {
+      const res = await axios.get(
+        `${API_URL}/api/staff/shops/${targetShopId}/tokens/lookup/${encodeURIComponent(clean)}`,
+        { headers }
+      );
+      sessionStorage.setItem('sq_admin_lookup', clean);
+      setTrackedToken(res.data.token);
+      setLookupError('');
+    } catch (err) {
+      setTrackedToken(null);
+      setLookupError(err.response?.data?.error || 'Token not found');
+    }
+  };
+  useEffect(() => {
+    loadData();
+  }, []);
+  useEffect(() => {
+    if (!selectedShopId) return;
+    sessionStorage.setItem('sq_admin_shop', selectedShopId);
+    socket.emit('join:shop', selectedShopId);
+    axios.get(`${API_URL}/api/shops/${selectedShopId}/queue`).then((res) => {
+      setLiveQueue(res.data);
+    });
+    const savedRef = sessionStorage.getItem('sq_admin_lookup');
+    if (savedRef) {
+      fetchTrackedToken(selectedShopId, savedRef);
+    }
+    const onUpdate = (updated) => {
+      setLiveQueue(updated);
+      const activeRef = sessionStorage.getItem('sq_admin_lookup');
+      if (!activeRef) return;
+      const match = [...updated.serving, ...updated.waiting].find(
+        (t) => t.customer_ref === activeRef || t.token_number === activeRef
+      );
+      if (match) {
+        setTrackedToken(match);
+      } else {
+        fetchTrackedToken(selectedShopId, activeRef);
+      }
+    };
+    socket.on('queue:updated', onUpdate);
+    return () => socket.off('queue:updated', onUpdate);
+  }, [selectedShopId]);
+  const handleLookup = (e) => {
+    e.preventDefault();
+    fetchTrackedToken(selectedShopId, lookupRef);
+  };
+  const createShop = async (e) => {
+    e.preventDefault();
+    setMsg('');
+    setShopError('');
+    const selectedCategory = shopForm.category;
+    const prefix = CATEGORY_PREFIXES[selectedCategory];
+    const formatRegex = buildCategoryCodeRegex(selectedCategory);
+    const cleanCode = shopForm.code.trim().toUpperCase();
+    if (!formatRegex || !formatRegex.test(cleanCode)) {
+      setShopError(
+        `Invalid code format for ${selectedCategory}. Use ${prefix}-BRANCH-NUMBER (e.g., ${prefix}-RMG-02).`
+      );
+      return;
+    }
+    const isDuplicate = data.shops.some(
+      (s) => (s.code || '').trim().toUpperCase() === cleanCode
+    );
+    if (isDuplicate) {
+      setShopError(
+        `Shop code ${cleanCode} already exists. Please enter a unique code.`
+      );
+      return;
+    }
+    try {
+      await axios.post(
+        `${API_URL}/api/admin/shops`,
+        { ...shopForm, code: cleanCode, category: selectedCategory },
+        { headers }
+      );
+      setShopForm({ code: '', name: '', name_kn: '', address: '', category: selectedCategory });
+      setMsg(`New service centre added (${cleanCode}).`);
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || 'Could not add service centre.');
+    }
+  };
+  const startEditShop = (shop) => {
+    setMsg('');
+    setShopError('');
+    setEditingShop({
+      id: shop.id,
+      code: shop.code || '',
+      name: shop.name || '',
+      name_kn: shop.name_kn || '',
+      address: shop.address || '',
+      category: shop.category || 'RATION_SHOP'
+    });
+    openTab('centres');
+  };
+  const saveEditShop = async (e) => {
+    e.preventDefault();
+    if (!editingShop) return;
+    setMsg('');
+    setShopError('');
+    const selectedCategory = editingShop.category;
+    const prefix = CATEGORY_PREFIXES[selectedCategory];
+    const formatRegex = buildCategoryCodeRegex(selectedCategory);
+    const cleanCode = editingShop.code.trim().toUpperCase();
+    const cleanName = editingShop.name.trim();
+    if (!formatRegex || !formatRegex.test(cleanCode)) {
+      setShopError(
+        `Invalid code format for ${selectedCategory}. Use ${prefix}-BRANCH-NUMBER (e.g., ${prefix}-RMG-02).`
+      );
+      return;
+    }
+    if (!cleanName) {
+      setShopError('Centre name cannot be empty.');
+      return;
+    }
+    const isDuplicate = data.shops.some(
+      (s) => s.id !== editingShop.id && (s.code || '').trim().toUpperCase() === cleanCode
+    );
+    if (isDuplicate) {
+      setShopError(
+        `Shop code ${cleanCode} already exists. Please enter a unique code.`
+      );
+      return;
+    }
+    try {
+      await axios.patch(
+        `${API_URL}/api/admin/shops/${editingShop.id}`,
+        {
+          code: cleanCode,
+          name: cleanName,
+          name_kn: editingShop.name_kn.trim() || cleanName,
+          address: editingShop.address.trim(),
+          category: selectedCategory
+        },
+        { headers }
+      );
+      setEditingShop(null);
+      setMsg(`Updated service centre ${cleanCode} (${cleanName}).`);
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || 'Could not update service centre.');
+    }
+  };
+  const deleteShop = async (shop) => {
+    const confirmed = window.confirm(
+      `Delete ${shop.code} (${shop.name}) and its queue records?`
+    );
+    if (!confirmed) return;
+    setMsg('');
+    setShopError('');
+    try {
+      await axios.delete(`${API_URL}/api/admin/shops/${shop.id}`, { headers });
+      if (editingShop?.id === shop.id) {
+        setEditingShop(null);
+      }
+      setMsg(`Deleted service centre ${shop.code}.`);
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || `Could not delete ${shop.code}.`);
+    }
+  };
+  const createUser = async (e) => {
+    e.preventDefault();
+    setMsg('');
+    setShopError('');
+    try {
+      await axios.post(`${API_URL}/api/admin/users`, userForm, { headers });
+      setUserForm({ username: '', password: '', full_name: '', role: 'OPERATOR', assigned_shop_id: '' });
+      setMsg('Staff account created.');
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || 'Could not create staff account.');
+    }
+  };
+  const startEditUser = (staff) => {
+    setMsg('');
+    setShopError('');
+    setEditingUser({
+      id: staff.id,
+      full_name: staff.full_name || '',
+      username: staff.username || '',
+      role: staff.role || 'OPERATOR',
+      assigned_shop_id: staff.assigned_shop_id || '',
+      password: ''
+    });
+    openTab('staff');
+  };
+  const saveEditUser = async (e) => {
+    e.preventDefault();
+    if (!editingUser) return;
+    setMsg('');
+    setShopError('');
+    const cleanUsername = editingUser.username.trim();
+    const cleanFullName = editingUser.full_name.trim();
+    if (!cleanUsername || !cleanFullName) {
+      setShopError('Full name and username are required.');
+      return;
+    }
+    const isDuplicate = data.users.some(
+      (u) => u.id !== editingUser.id && (u.username || '').toLowerCase() === cleanUsername.toLowerCase()
+    );
+    if (isDuplicate) {
+      setShopError(`Username ${cleanUsername} already exists.`);
+      return;
+    }
+    try {
+      await axios.patch(
+        `${API_URL}/api/admin/users/${editingUser.id}`,
+        {
+          full_name: cleanFullName,
+          username: cleanUsername,
+          role: editingUser.role,
+          assigned_shop_id: editingUser.role === 'ADMIN' ? null : editingUser.assigned_shop_id,
+          password: editingUser.password
+        },
+        { headers }
+      );
+      setEditingUser(null);
+      setMsg(`Updated staff account ${cleanUsername}.`);
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || 'Could not update staff account.');
+    }
+  };
+  const deleteUser = async (staff) => {
+    const confirmed = window.confirm(`Delete staff account ${staff.username} (${staff.full_name})?`);
+    if (!confirmed) return;
+    setMsg('');
+    setShopError('');
+    try {
+      await axios.delete(`${API_URL}/api/admin/users/${staff.id}`, { headers });
+      if (editingUser?.id === staff.id) {
+        setEditingUser(null);
+      }
+      setMsg(`Deleted staff account ${staff.username}.`);
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || `Could not delete ${staff.username}.`);
+    }
+  };
+  const changeShopStatus = async (shop, nextValue) => {
+    const nextOpen = nextValue === 'OPEN';
+    setMsg('');
+    setShopError('');
+    try {
+      await axios.patch(
+        `${API_URL}/api/operator/shops/${shop.id}/controls`,
+        { is_open: nextOpen, accepting_tokens: nextOpen },
+        { headers }
+      );
+      setData((prev) => ({
+        ...prev,
+        shops: prev.shops.map((item) =>
+          item.id === shop.id
+            ? { ...item, is_open: nextOpen ? 1 : 0, accepting_tokens: nextOpen ? 1 : 0 }
+            : item
+        )
+      }));
+      setMsg(`${shop.code} is now ${nextOpen ? 'Open' : 'Closed'}.`);
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || `Failed to update ${shop.code}.`);
+    }
+  };
+  const handleCallNextAdmin = async () => {
+    if (!selectedShopId) return;
+    setMsg('');
+    setShopError('');
+    try {
+      const res = await axios.post(
+        `${API_URL}/api/operator/shops/${selectedShopId}/call-next`,
+        {},
+        { headers }
+      );
+      if (res.data.called) {
+        setMsg(`Now serving ${res.data.called.token_number}.`);
+      } else {
+        setMsg('No waiting tokens in this centre right now.');
+      }
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || 'Could not call the next token.');
+    }
+  };
+  const handleServingActionAdmin = async (tokenId, tokenNumber, action) => {
+    if (!selectedShopId) return;
+    setMsg('');
+    setShopError('');
+    try {
+      await axios.patch(
+        `${API_URL}/api/operator/shops/${selectedShopId}/tokens/${tokenId}`,
+        { action },
+        { headers }
+      );
+      setMsg(
+        action === 'COMPLETED'
+          ? `${tokenNumber} marked completed (ration coupon collected).`
+          : `${tokenNumber} moved out of the line (${action}).`
+      );
+      loadData();
+    } catch (err) {
+      setShopError(err.response?.data?.error || `Could not update ${tokenNumber}.`);
+    }
+  };
+  const isShopOpen = (s) => Number(s.is_open) === 1 || s.is_open === true;
+  const openCount = data.shops.filter(isShopOpen).length;
+  const closedCount = data.shops.length - openCount;
+  const filteredShops = data.shops.filter((s) => {
+    const open = isShopOpen(s);
+    if (statusFilter === 'OPEN' && !open) return false;
+    if (statusFilter === 'CLOSED' && open) return false;
+    const q = tableSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (s.code || '').toLowerCase().includes(q) ||
+      (s.name || '').toLowerCase().includes(q) ||
+      (s.category || '').toLowerCase().includes(q)
+    );
+  });
+  const activeTokens = liveQueue ? [...liveQueue.serving, ...liveQueue.waiting] : [];
+  const expectedPrefix = CATEGORY_PREFIXES[shopForm.category];
+  return (
+    <div className="polaris-shell">
+      <aside className="polaris-sidebar">
+        <div className="polaris-side-group">
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'centres' ? 'is-active' : ''}`}
+            onClick={() => openTab('centres')}
+          >
+            Service centres
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'monitor' ? 'is-active' : ''}`}
+            onClick={() => openTab('monitor')}
+          >
+            Live queue monitor
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'create' ? 'is-active' : ''}`}
+            onClick={() => openTab('create')}
+          >
+            Add centre &amp; staff
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'staff' ? 'is-active' : ''}`}
+            onClick={() => openTab('staff')}
+          >
+            Staff accounts
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'logs' ? 'is-active' : ''}`}
+            onClick={() => openTab('logs')}
+          >
+            Audit logs
+          </button>
+        </div>
+        <div className="polaris-side-footer">
+          <small>{auth.user.name}</small>
+        </div>
+      </aside>
+      <main className="polaris-main">
+        <div className="polaris-header">
+          <h1>{PAGE_TITLES[activeNav]}</h1>
+          <div className="polaris-header-actions">
+            <button
+              type="button"
+              className="polaris-btn-secondary"
+              onClick={() => openTab('monitor')}
+            >
+              Inspect queue
+            </button>
+            <button
+              type="button"
+              className="polaris-btn-primary"
+              onClick={() => openTab('create')}
+            >
+              Add centre
+            </button>
+          </div>
+        </div>
+        {msg && <div className="polaris-banner-ok">{msg}</div>}
+        {shopError && <div className="polaris-banner-err">{shopError}</div>}
+        {activeNav === 'centres' && (
+          <>
+            {editingShop && (
+              <form onSubmit={saveEditShop} className="polaris-card polaris-section-card">
+                <h3>Edit service centre</h3>
+                <select
+                  value={editingShop.category}
+                  onChange={(e) => {
+                    setShopError('');
+                    setEditingShop({ ...editingShop, category: e.target.value });
+                  }}
+                >
+                  <option value="RATION_SHOP">Ration Shop (FPS)</option>
+                  <option value="HOSPITAL">Hospital / Clinic (HOSP)</option>
+                  <option value="RTO">RTO Office (RTO)</option>
+                  <option value="BANK">Bank Branch (BANK)</option>
+                  <option value="COLLEGE">College Admin Office (COL)</option>
+                </select>
+                <input
+                  placeholder={`Code (e.g., ${CATEGORY_PREFIXES[editingShop.category]}-RMG-02)`}
+                  value={editingShop.code}
+                  onChange={(e) => {
+                    setShopError('');
+                    setEditingShop({ ...editingShop, code: e.target.value });
+                  }}
+                  required
+                />
+                <input
+                  placeholder="Centre Name (English)"
+                  value={editingShop.name}
+                  onChange={(e) => setEditingShop({ ...editingShop, name: e.target.value })}
+                  required
+                />
+                <input
+                  placeholder="Centre Name (Kannada)"
+                  value={editingShop.name_kn}
+                  onChange={(e) => setEditingShop({ ...editingShop, name_kn: e.target.value })}
+                />
+                <input
+                  placeholder="Address"
+                  value={editingShop.address}
+                  onChange={(e) => setEditingShop({ ...editingShop, address: e.target.value })}
+                  required
+                />
+                <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
+                  <button type="submit" className="polaris-btn-primary">Save changes</button>
+                  <button
+                    type="button"
+                    className="polaris-btn-secondary"
+                    onClick={() => {
+                      setShopError('');
+                      setEditingShop(null);
+                    }}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
+            <div className="polaris-overview-grid">
+              <div className="polaris-stats-2x2">
+                <div className="polaris-card">
+                  <span className="polaris-card-title">Open centres</span>
+                  <strong className="polaris-card-metric">{openCount} centres</strong>
+                </div>
+                <div className="polaris-card">
+                  <span className="polaris-card-title">Now serving</span>
+                  <strong className="polaris-card-metric">
+                    {liveQueue?.serving[0]?.token_number || '—'}
+                  </strong>
+                  <div style={{ display: 'flex', gap: '6px', marginTop: '10px', flexWrap: 'wrap' }}>
+                    {liveQueue?.serving?.length > 0 ? (
+                      <>
+                        <button
+                          type="button"
+                          className="polaris-btn-primary"
+                          onClick={() =>
+                            handleServingActionAdmin(
+                              liveQueue.serving[0].id,
+                              liveQueue.serving[0].token_number,
+                              'COMPLETED'
+                            )
+                          }
+                        >
+                          Coupon collected
+                        </button>
+                        <button
+                          type="button"
+                          className="polaris-btn-secondary"
+                          onClick={() =>
+                            handleServingActionAdmin(
+                              liveQueue.serving[0].id,
+                              liveQueue.serving[0].token_number,
+                              'NO_SHOW'
+                            )
+                          }
+                        >
+                          Out of line
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className="polaris-btn-primary"
+                        disabled={!liveQueue || liveQueue.waiting.length === 0 || liveQueue.shop?.is_paused === 1}
+                        onClick={handleCallNextAdmin}
+                      >
+                        Call next
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="polaris-card">
+                  <span className="polaris-card-title">Waiting in queue</span>
+                  <strong className="polaris-card-metric">
+                    {liveQueue ? `${liveQueue.stats.totalWaiting} tokens` : '0 tokens'}
+                  </strong>
+                </div>
+                <div className="polaris-card">
+                  <span className="polaris-card-title">Closed centres</span>
+                  <strong className="polaris-card-metric">{closedCount} centres</strong>
+                </div>
+              </div>
+              <div className="polaris-card polaris-recent-card">
+                <div className="polaris-recent-head">
+                  <span className="polaris-card-title">Recent tokens</span>
+                  <select
+                    className="polaris-mini-select"
+                    value={selectedShopId}
+                    onChange={(e) => setSelectedShopId(e.target.value)}
+                  >
+                    {data.shops.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.code}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {activeTokens.length === 0 ? (
+                  <p className="polaris-muted">No active tokens right now.</p>
+                ) : (
+                  <ul className="polaris-recent-list">
+                    {activeTokens.slice(0, 4).map((tok) => (
+                      <li key={tok.id}>
+                        <button
+                          type="button"
+                          className="polaris-link-row"
+                          onClick={() => {
+                            openTab('monitor');
+                            setLookupRef(tok.token_number);
+                            fetchTrackedToken(selectedShopId, tok.token_number);
+                          }}
+                        >
+                          <span>{tok.token_number} ({tok.customer_ref})</span>
+                          <span className="polaris-muted">
+                            {tok.status === 'SERVING' ? 'Serving' : `${tok.peopleAhead} ahead`}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <button
+                  type="button"
+                  className="polaris-text-link"
+                  onClick={() => openTab('monitor')}
+                >
+                  View all entries
+                </button>
+              </div>
+            </div>
+            <div className="polaris-card polaris-table-card">
+              <div className="polaris-toolbar">
+                <div className="polaris-tabs">
+                  {['ALL', 'OPEN', 'CLOSED'].map((tab) => (
+                    <button
+                      key={tab}
+                      type="button"
+                      className={`polaris-tab ${statusFilter === tab ? 'is-active' : ''}`}
+                      onClick={() => setStatusFilter(tab)}
+                    >
+                      {tab === 'ALL' ? 'All' : tab === 'OPEN' ? 'Open' : 'Closed'}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="search"
+                  className="polaris-search"
+                  placeholder="Filter by code or name..."
+                  value={tableSearch}
+                  onChange={(e) => setTableSearch(e.target.value)}
+                />
+              </div>
+              <table className="polaris-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Centre name</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredShops.map((s) => (
+                    <tr key={s.id}>
+                      <td><strong>{s.code}</strong></td>
+                      <td>{s.name}</td>
+                      <td>{s.category}</td>
+                      <td>
+                        <select
+                          className="polaris-mini-select"
+                          value={isShopOpen(s) ? 'OPEN' : 'CLOSED'}
+                          onChange={(e) => changeShopStatus(s, e.target.value)}
+                        >
+                          <option value="OPEN">Open</option>
+                          <option value="CLOSED">Closed</option>
+                        </select>
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', gap: '6px' }}>
+                          <button
+                            type="button"
+                            className="polaris-btn-secondary"
+                            style={{ padding: '4px 8px' }}
+                            onClick={() => startEditShop(s)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="polaris-btn-secondary"
+                            style={{ padding: '4px 8px', color: '#8e1f0b', borderColor: '#f7c3c0' }}
+                            onClick={() => deleteShop(s)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {activeNav === 'monitor' && (
+          <div className="polaris-card polaris-section-card">
+            <div className="polaris-toolbar">
+              <strong>Live Queue Monitor &amp; Token Lookup</strong>
+              <select
+                className="polaris-input-compact"
+                value={selectedShopId}
+                onChange={(e) => setSelectedShopId(e.target.value)}
+              >
+                {data.shops.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.code})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <form onSubmit={handleLookup} className="polaris-lookup-row">
+              <input
+                type="text"
+                className="polaris-input-compact"
+                placeholder="Lookup Reference or Token # (e.g., SLIP-101 or R-001)"
+                value={lookupRef}
+                onChange={(e) => setLookupRef(e.target.value)}
+                required
+              />
+              <button type="submit" className="polaris-btn-primary">
+                Retrieve token
+              </button>
+            </form>
+            {activeTokens.length > 0 && (
+              <div className="polaris-chip-row">
+                {activeTokens.map((tok) => (
+                  <button
+                    key={tok.id}
+                    type="button"
+                    className={`polaris-chip ${tok.status === 'SERVING' ? 'is-serving' : ''}`}
+                    onClick={() => {
+                      setLookupRef(tok.token_number);
+                      fetchTrackedToken(selectedShopId, tok.token_number);
+                    }}
+                  >
+                    {tok.token_number} ({tok.status === 'SERVING' ? 'Serving' : `${tok.peopleAhead} ahead`})
+                  </button>
+                ))}
+              </div>
+            )}
+            {lookupError && <p className="error-text">{lookupError}</p>}
+            {trackedToken && (
+              <div className={`token-card ${trackedToken.status === 'SERVING' ? 'serving-highlight' : ''}`}>
+                <strong>Token {trackedToken.token_number} ({trackedToken.customer_ref})</strong>
+                <p>
+                  Date: <strong>{formatDateDMY(trackedToken.queue_date || trackedToken.registered_at)}</strong> | Status: {trackedToken.status} | People Ahead: {trackedToken.peopleAhead} | Est. Wait: {trackedToken.estimatedWaitMins !== null ? `${trackedToken.estimatedWaitMins} mins` : 'Paused'}
+                </p>
+                {trackedToken.status === 'SERVING' && (
+                  <div className="alert-info">Token is currently being served.</div>
+                )}
+                {trackedToken.status === 'WAITING' && trackedToken.turnAlert === 'APPROACHING' && (
+                  <div className="alert-warning">Token turn is approaching (2 or fewer ahead).</div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+        {activeNav === 'create' && (
+          <div className="admin-grid">
+            <form onSubmit={createShop} className="polaris-card polaris-section-card">
+              <h3>Add Service Centre / Shop</h3>
+              <select
+                value={shopForm.category}
+                onChange={(e) => {
+                  setShopError('');
+                  setShopForm({ ...shopForm, category: e.target.value });
+                }}
+              >
+                <option value="RATION_SHOP">Ration Shop (FPS)</option>
+                <option value="HOSPITAL">Hospital / Clinic (HOSP)</option>
+                <option value="RTO">RTO Office (RTO)</option>
+                <option value="BANK">Bank Branch (BANK)</option>
+                <option value="COLLEGE">College Admin Office (COL)</option>
+              </select>
+              <input
+                placeholder={`Code (e.g., ${expectedPrefix}-RMG-02)`}
+                value={shopForm.code}
+                onChange={(e) => {
+                  setShopError('');
+                  setShopForm({ ...shopForm, code: e.target.value });
+                }}
+                required
+              />
+              <input
+                placeholder="Centre Name (English)"
+                value={shopForm.name}
+                onChange={(e) => setShopForm({ ...shopForm, name: e.target.value })}
+                required
+              />
+              <input
+                placeholder="Centre Name (Kannada)"
+                value={shopForm.name_kn}
+                onChange={(e) => setShopForm({ ...shopForm, name_kn: e.target.value })}
+              />
+              <input
+                placeholder="Address"
+                value={shopForm.address}
+                onChange={(e) => setShopForm({ ...shopForm, address: e.target.value })}
+                required
+              />
+              <button type="submit" className="polaris-btn-primary">Create centre</button>
+            </form>
+            <form onSubmit={createUser} className="polaris-card polaris-section-card">
+              <h3>Create Staff Account</h3>
+              <input placeholder="Full Name" value={userForm.full_name} onChange={(e) => setUserForm({ ...userForm, full_name: e.target.value })} required />
+              <input placeholder="Username" value={userForm.username} onChange={(e) => setUserForm({ ...userForm, username: e.target.value })} required />
+              <input type="password" placeholder="Initial Password" value={userForm.password} onChange={(e) => setUserForm({ ...userForm, password: e.target.value })} required />
+              <select value={userForm.assigned_shop_id} onChange={(e) => setUserForm({ ...userForm, assigned_shop_id: e.target.value })} required>
+                <option value="">-- Assign to Centre --</option>
+                {data.shops.map((s) => (
+                  <option key={s.id} value={s.id}>{s.name} ({s.code})</option>
+                ))}
+              </select>
+              <button type="submit" className="polaris-btn-primary">Create operator</button>
+            </form>
+          </div>
+        )}
+        {activeNav === 'staff' && (
+          <>
+            {editingUser && (
+              <form onSubmit={saveEditUser} className="polaris-card polaris-section-card">
+                <h3>Edit staff account</h3>
+                <input
+                  placeholder="Full Name"
+                  value={editingUser.full_name}
+                  onChange={(e) => setEditingUser({ ...editingUser, full_name: e.target.value })}
+                  required
+                />
+                <input
+                  placeholder="Username"
+                  value={editingUser.username}
+                  onChange={(e) => setEditingUser({ ...editingUser, username: e.target.value })}
+                  required
+                />
+                <select
+                  value={editingUser.role}
+                  onChange={(e) => setEditingUser({ ...editingUser, role: e.target.value })}
+                >
+                  <option value="OPERATOR">Operator</option>
+                  <option value="ADMIN">Admin</option>
+                </select>
+                {editingUser.role === 'OPERATOR' && (
+                  <select
+                    value={editingUser.assigned_shop_id}
+                    onChange={(e) => setEditingUser({ ...editingUser, assigned_shop_id: e.target.value })}
+                    required
+                  >
+                    <option value="">-- Assign to Centre --</option>
+                    {data.shops.map((s) => (
+                      <option key={s.id} value={s.id}>{s.name} ({s.code})</option>
+                    ))}
+                  </select>
+                )}
+                <input
+                  type="password"
+                  placeholder="New Password (leave blank to keep current)"
+                  value={editingUser.password}
+                  onChange={(e) => setEditingUser({ ...editingUser, password: e.target.value })}
+                />
+                <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
+                  <button type="submit" className="polaris-btn-primary">Save staff changes</button>
+                  <button
+                    type="button"
+                    className="polaris-btn-secondary"
+                    onClick={() => {
+                      setShopError('');
+                      setEditingUser(null);
+                    }}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
+            <div className="polaris-card polaris-table-card">
+              <div className="polaris-toolbar">
+                <strong>Staff accounts ({data.users.length})</strong>
+                <button
+                  type="button"
+                  className="polaris-btn-primary"
+                  onClick={() => openTab('create')}
+                >
+                  Add staff
+                </button>
+              </div>
+              <table className="polaris-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Full name</th>
+                    <th>Role</th>
+                    <th>Assigned centre</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.users.map((u) => {
+                    const assignedShop = data.shops.find((s) => s.id === u.assigned_shop_id);
+                    return (
+                      <tr key={u.id}>
+                        <td><strong>{u.username}</strong></td>
+                        <td>{u.full_name}</td>
+                        <td>{u.role}</td>
+                        <td>{assignedShop ? `${assignedShop.code} (${assignedShop.name})` : 'All centres'}</td>
+                        <td>
+                          <div style={{ display: 'flex', gap: '6px' }}>
+                            <button
+                              type="button"
+                              className="polaris-btn-secondary"
+                              style={{ padding: '4px 8px' }}
+                              onClick={() => startEditUser(u)}
+                            >
+                              Edit
+                            </button>
+                            {u.id !== auth.user.id && (
+                              <button
+                                type="button"
+                                className="polaris-btn-secondary"
+                                style={{ padding: '4px 8px', color: '#8e1f0b', borderColor: '#f7c3c0' }}
+                                onClick={() => deleteUser(u)}
+                              >
+                                Delete
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {activeNav === 'logs' && (
+          <div className="polaris-card polaris-table-card">
+            <table className="polaris-table">
+              <thead>
+                <tr>
+                  <th>Time (IST)</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.logs.map((l) => (
+                  <tr key={l.id}>
+                    <td>{formatDateDMY(l.created_at, true)}</td>
+                    <td><strong>{l.action}</strong></td>
+                    <td>{l.details}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+================
+File: src/pages/CustomerView.jsx
+================
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { io } from 'socket.io-client';
+import { translations } from '../i18n/translations';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const socket = io(API_URL);
+export default function CustomerView({ lang, setLang }) {
+  const t = translations[lang];
+  const [shops, setShops] = useState([]);
+  const [activeNav, setActiveNav] = useState('token');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [tableSearch, setTableSearch] = useState('');
+  const [selectedShopId, setSelectedShopId] = useState('');
+  const [queueData, setQueueData] = useState(null);
+  const [customerRef, setCustomerRef] = useState('');
+  const [customerName, setCustomerName] = useState('');
+  const [myToken, setMyToken] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    axios.get(`${API_URL}/api/shops`).then((res) => {
+      setShops(res.data);
+      const params = new URLSearchParams(window.location.search);
+      const qrShop = params.get('shopId');
+      if (qrShop && res.data.some((s) => s.id === qrShop)) {
+        setSelectedShopId(qrShop);
+      } else if (res.data.length > 0) {
+        setSelectedShopId(res.data[0].id);
+      }
+    }).catch(() => setError('Cannot connect to backend server on port 5000.'));
+  }, []);
+  useEffect(() => {
+    if (!selectedShopId) return;
+    socket.emit('join:shop', selectedShopId);
+    axios.get(`${API_URL}/api/shops/${selectedShopId}/queue`).then((res) => setQueueData(res.data));
+    const savedRef = localStorage.getItem(`sq_ref_${selectedShopId}`);
+    if (savedRef) {
+      setCustomerRef(savedRef);
+      axios.get(`${API_URL}/api/shops/${selectedShopId}/tokens/lookup/${savedRef}`)
+        .then((res) => setMyToken(res.data))
+        .catch(() => setMyToken(null));
+    } else {
+      setMyToken(null);
+    }
+    const handleUpdate = (updatedMetrics) => {
+      setQueueData(updatedMetrics);
+      setMyToken((prev) => {
+        if (!prev) return null;
+        const activeMatch = [...updatedMetrics.serving, ...updatedMetrics.waiting].find((item) => item.id === prev.id);
+        if (activeMatch) return activeMatch;
+        axios.get(`${API_URL}/api/shops/${selectedShopId}/tokens/lookup/${prev.customer_ref}`)
+          .then((r) => setMyToken(r.data))
+          .catch(() => {});
+        return prev;
+      });
+    };
+    socket.on('queue:updated', handleUpdate);
+    return () => socket.off('queue:updated', handleUpdate);
+  }, [selectedShopId]);
+  const handleRequestToken = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      const res = await axios.post(`${API_URL}/api/shops/${selectedShopId}/tokens/remote`, {
+        customerRef,
+        customerName
+      });
+      localStorage.setItem(`sq_ref_${selectedShopId}`, res.data.token.customer_ref);
+      setMyToken(res.data.token);
+    } catch (err) {
+      setError(err.response?.data?.error || 'Unable to generate token');
+    }
+  };
+  const peopleAheadOfMe = myToken && queueData
+    ? queueData.waiting.findIndex((item) => item.id === myToken.id)
+    : -1;
+  const isShopOpen = (s) => Number(s.is_open) === 1 || s.is_open === true;
+  const filteredShops = shops.filter((s) => {
+    const open = isShopOpen(s);
+    if (statusFilter === 'OPEN' && !open) return false;
+    if (statusFilter === 'CLOSED' && open) return false;
+    const q = tableSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (s.code || '').toLowerCase().includes(q) ||
+      (s.name || '').toLowerCase().includes(q) ||
+      (s.category || '').toLowerCase().includes(q)
+    );
+  });
+  return (
+    <div className="polaris-shell">
+      <aside className="polaris-sidebar">
+        <div className="polaris-side-group">
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'token' ? 'is-active' : ''}`}
+            onClick={() => setActiveNav('token')}
+          >
+            Virtual token
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'centres' ? 'is-active' : ''}`}
+            onClick={() => setActiveNav('centres')}
+          >
+            All centres
+          </button>
+        </div>
+        <div className="polaris-side-footer">
+          <small>{t.subtitle}</small>
+        </div>
+      </aside>
+      <main className="polaris-main">
+        <div className="polaris-header">
+          <h1>{t.appTitle}</h1>
+          <div className="polaris-header-actions">
+            <select
+              className="polaris-mini-select"
+              value={selectedShopId}
+              onChange={(e) => setSelectedShopId(e.target.value)}
+            >
+              {shops.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {lang === 'kn' && s.name_kn ? s.name_kn : s.name} ({s.code})
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className="polaris-btn-primary"
+              onClick={() => setLang(lang === 'en' ? 'kn' : 'en')}
+            >
+              {lang === 'en' ? 'ಕನ್ನಡ' : 'English'}
+            </button>
+          </div>
+        </div>
+        <div className="polaris-banner-ok">{t.disclaimer}</div>
+        {error && <div className="polaris-banner-err">{error}</div>}
+        {queueData?.shop?.is_paused === 1 && (
+          <div className="polaris-banner-err">
+            {t.pausedBanner} {queueData.shop.pause_reason || 'Short break'}
+          </div>
+        )}
+        <div className="polaris-overview-grid">
+          <div className="polaris-stats-2x2">
+            <div className="polaris-card">
+              <span className="polaris-card-title">{t.currentlyServing}</span>
+              <strong className="polaris-card-metric">
+                {queueData?.serving[0]?.token_number || '—'}
+              </strong>
+            </div>
+            <div className="polaris-card">
+              <span className="polaris-card-title">{t.peopleAhead}</span>
+              <strong className="polaris-card-metric">
+                {queueData ? queueData.stats.totalWaiting : 0}
+              </strong>
+            </div>
+            <div className="polaris-card">
+              <span className="polaris-card-title">{t.estWait}</span>
+              <strong className="polaris-card-metric">
+                {queueData && queueData.stats.estimatedWaitMins !== null
+                  ? `${queueData.stats.estimatedWaitMins} ${t.mins}`
+                  : 'Paused'}
+              </strong>
+            </div>
+            <div className="polaris-card">
+              <span className="polaris-card-title">Centre status</span>
+              <strong className="polaris-card-metric">
+                {queueData?.shop?.is_open ? 'Open' : 'Closed'}
+              </strong>
+            </div>
+          </div>
+          <div className="polaris-card polaris-recent-card">
+            <span className="polaris-card-title">{t.yourToken}</span>
+            {myToken && ['WAITING', 'SERVING'].includes(myToken.status) ? (
+              <div>
+                <strong className="polaris-card-metric">{myToken.token_number}</strong>
+                <p className="polaris-muted">
+                  {myToken.status === 'SERVING' ? t.statusServing : t.statusWaiting}
+                </p>
+                {myToken.status === 'WAITING' && peopleAheadOfMe >= 0 && (
+                  <p className="polaris-muted">Ahead: {peopleAheadOfMe}</p>
+                )}
+              </div>
+            ) : (
+              <p className="polaris-muted">{t.estimateNote}</p>
+            )}
+            <button
+              type="button"
+              className="polaris-text-link"
+              onClick={() => setActiveNav('centres')}
+            >
+              Browse centres
+            </button>
+          </div>
+        </div>
+        {activeNav === 'token' && (
+          myToken && ['WAITING', 'SERVING'].includes(myToken.status) ? (
+            <div className={`polaris-card ${myToken.status === 'SERVING' ? 'serving-highlight' : ''}`}>
+              <h3>{t.yourToken}: {myToken.token_number}</h3>
+              <p><strong>Status:</strong> {myToken.status === 'SERVING' ? t.statusServing : t.statusWaiting}</p>
+              {myToken.status === 'WAITING' && peopleAheadOfMe >= 0 && (
+                <p><strong>People Ahead of You:</strong> {peopleAheadOfMe}</p>
+              )}
+              {myToken.source === 'REMOTE' && !myToken.is_physically_present && (
+                <p className="polaris-muted">{t.arrivalWarning}</p>
+              )}
+            </div>
+          ) : (
+            <form onSubmit={handleRequestToken} className="polaris-card polaris-section-card">
+              <h3>{t.getToken}</h3>
+              <input
+                type="text"
+                placeholder={t.refLabel}
+                value={customerRef}
+                onChange={(e) => setCustomerRef(e.target.value)}
+                required
+              />
+              <input
+                type="text"
+                placeholder={t.nameLabel}
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+              />
+              <button
+                type="submit"
+                className="polaris-btn-primary"
+                disabled={!queueData?.shop?.accepting_tokens}
+              >
+                {t.getToken}
+              </button>
+            </form>
+          )
+        )}
+        {activeNav === 'centres' && (
+          <div className="polaris-card polaris-table-card">
+            <div className="polaris-toolbar">
+              <div className="polaris-tabs">
+                {['ALL', 'OPEN', 'CLOSED'].map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    className={`polaris-tab ${statusFilter === tab ? 'is-active' : ''}`}
+                    onClick={() => setStatusFilter(tab)}
+                  >
+                    {tab === 'ALL' ? 'All' : tab === 'OPEN' ? 'Open' : 'Closed'}
+                  </button>
+                ))}
+              </div>
+              <input
+                type="search"
+                className="polaris-search"
+                placeholder="Filter by code or name..."
+                value={tableSearch}
+                onChange={(e) => setTableSearch(e.target.value)}
+              />
+            </div>
+            <table className="polaris-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Centre name</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredShops.map((s) => (
+                  <tr key={s.id}>
+                    <td><strong>{s.code}</strong></td>
+                    <td>{lang === 'kn' && s.name_kn ? s.name_kn : s.name}</td>
+                    <td>{s.category}</td>
+                    <td>{isShopOpen(s) ? 'Open' : 'Closed'}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="polaris-btn-secondary"
+                        style={{ padding: '4px 8px' }}
+                        onClick={() => {
+                          setSelectedShopId(s.id);
+                          setActiveNav('token');
+                        }}
+                      >
+                        Select
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+================
+File: src/pages/Login.jsx
+================
+import React, { useState } from 'react';
+import axios from 'axios';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+export default function Login({ onLoginSuccess, onBack }) {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      const res = await axios.post(`${API_URL}/api/auth/login`, { username, password });
+      localStorage.setItem('sq_auth', JSON.stringify(res.data));
+      onLoginSuccess(res.data);
+    } catch (err) {
+      setError(err.response?.data?.error || 'Login failed');
+    }
+  };
+  return (
+    <div className="container" style={{ maxWidth: '420px' }}>
+      <button className="secondary-btn" onClick={onBack}>← Back to Public Queue</button>
+      <h2>Staff & Admin Sign In</h2>
+      {error && <p className="error-text">{error}</p>}
+      <form onSubmit={handleSubmit} className="token-form">
+        <input
+          type="text"
+          placeholder="Username (e.g., operator1 or admin)"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          required
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+        <button type="submit" className="primary-btn">Sign In</button>
+      </form>
+      <p className="small-note">
+        Demo Operator: <code>operator1</code> / <code>Operator@1234</code><br />
+        Demo Admin: <code>admin</code> / <code>Admin@1234</code>
+      </p>
+    </div>
+  );
+}
+
+================
+File: src/pages/OperatorDashboard.jsx
+================
+import React, { useState, useEffect, useRef } from 'react';
+import axios from 'axios';
+import { QRCodeSVG } from 'qrcode.react';
+import { io } from 'socket.io-client';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const socket = io(API_URL);
+const PAGE_TITLES = {
+  queue: 'Waiting queue',
+  lookup: 'Token lookup',
+  walkin: 'Walk-in & headcount',
+  exceptions: 'Breaks & exceptions',
+  rules: 'Hours & queue rules',
+  reports: 'Daily & historical reports',
+  qr: 'Shop QR code'
+};
+function formatDateDMY(value, includeTime = false) {
+  if (!value) return '—';
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00+05:30` : value;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return value;
+  const datePart = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  }).format(date);
+  if (!includeTime) return datePart;
+  const timePart = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  }).format(date);
+  return `${datePart}, ${timePart}`;
+}
+export default function OperatorDashboard({ auth }) {
+  const shopId = auth.user.shopId;
+  const storageKey = `sq_staff_lookup_${shopId}`;
+  const headers = { Authorization: `Bearer ${auth.token}` };
+  const publicQrUrl = `${window.location.origin}/?shopId=${shopId}`;
+  const qrWrapperRef = useRef(null);
+  const [queueData, setQueueData] = useState(null);
+  const [activeNav, setActiveNav] = useState('queue');
+  const [presenceFilter, setPresenceFilter] = useState('ALL');
+  const [tableSearch, setTableSearch] = useState('');
+  const [walkinName, setWalkinName] = useState('');
+  const [walkinRef, setWalkinRef] = useState('');
+  const [physicalCount, setPhysicalCount] = useState(0);
+  const [lookupRef, setLookupRef] = useState(() => sessionStorage.getItem(storageKey) || '');
+  const [trackedToken, setTrackedToken] = useState(null);
+  const [breakReason, setBreakReason] = useState('Lunch / stock verification break');
+  const [exceptionForm, setExceptionForm] = useState({
+    token_ref: '',
+    exception_type: 'NO_SHOW',
+    note: ''
+  });
+  const [rulesForm, setRulesForm] = useState({
+    service_hours: '08:00-13:00, 16:00-20:00',
+    counter_count: 1,
+    remote_arrival_deadline_mins: 20,
+    max_daily_tokens: 200
+  });
+  const [reports, setReports] = useState(null);
+  const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
+  const openTab = (tabName) => {
+    setActiveNav(tabName);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+  const loadReports = async () => {
+    if (!shopId) return;
+    try {
+      const res = await axios.get(`${API_URL}/api/operator/shops/${shopId}/reports`, { headers });
+      setReports(res.data);
+    } catch (err) {
+      setError(err.response?.data?.error || 'Could not load reports.');
+    }
+  };
+  const fetchTrackedToken = async (refValue) => {
+    const clean = refValue.trim().toUpperCase();
+    if (!clean || !shopId) return;
+    try {
+      const res = await axios.get(
+        `${API_URL}/api/staff/shops/${shopId}/tokens/lookup/${encodeURIComponent(clean)}`,
+        { headers }
+      );
+      sessionStorage.setItem(storageKey, clean);
+      setTrackedToken(res.data.token);
+      setError('');
+    } catch (err) {
+      setTrackedToken(null);
+      setError(err.response?.data?.error || 'Token lookup failed');
+    }
+  };
+  useEffect(() => {
+    if (!shopId) return;
+    socket.emit('join:shop', shopId);
+    axios.get(`${API_URL}/api/shops/${shopId}/queue`).then((res) => {
+      setQueueData(res.data);
+      setPhysicalCount(res.data.shop.physical_headcount_reported || 0);
+      setRulesForm({
+        service_hours: res.data.shop.service_hours || '08:00-13:00, 16:00-20:00',
+        counter_count: res.data.shop.counter_count || 1,
+        remote_arrival_deadline_mins: res.data.shop.remote_arrival_deadline_mins || 20,
+        max_daily_tokens: res.data.shop.max_daily_tokens || 200
+      });
+    });
+    loadReports();
+    const savedRef = sessionStorage.getItem(storageKey);
+    if (savedRef) {
+      fetchTrackedToken(savedRef);
+    }
+    const handleLiveUpdate = (data) => {
+      setQueueData(data);
+      const activeRef = sessionStorage.getItem(storageKey);
+      if (!activeRef) return;
+      const match = [...data.serving, ...data.waiting].find(
+        (t) => t.customer_ref === activeRef || t.token_number === activeRef
+      );
+      if (match) {
+        setTrackedToken(match);
+      } else {
+        fetchTrackedToken(activeRef);
+      }
+    };
+    socket.on('queue:updated', handleLiveUpdate);
+    return () => socket.off('queue:updated', handleLiveUpdate);
+  }, [shopId]);
+  useEffect(() => {
+    if (activeNav === 'reports' || activeNav === 'exceptions') {
+      loadReports();
+    }
+  }, [activeNav]);
+  const handleLookupSubmit = (e) => {
+    e.preventDefault();
+    fetchTrackedToken(lookupRef);
+  };
+  const clearLookup = () => {
+    sessionStorage.removeItem(storageKey);
+    setLookupRef('');
+    setTrackedToken(null);
+  };
+  const handleWalkIn = async (e) => {
+    e.preventDefault();
+    setError('');
+    setMsg('');
+    try {
+      const res = await axios.post(
+        `${API_URL}/api/operator/shops/${shopId}/walkin`,
+        { customerName: walkinName, customerRef: walkinRef },
+        { headers }
+      );
+      setWalkinName('');
+      setWalkinRef('');
+      setMsg(`Walk-in token ${res.data.token.token_number} added.`);
+    } catch (err) {
+      setError(err.response?.data?.error || 'Failed to add walk-in');
+    }
+  };
+  const handleCallNext = async () => {
+    setError('');
+    setMsg('');
+    try {
+      const res = await axios.post(`${API_URL}/api/operator/shops/${shopId}/call-next`, {}, { headers });
+      if (res.data.called) {
+        setMsg(`Now serving ${res.data.called.token_number}.`);
+      }
+    } catch (err) {
+      setError(err.response?.data?.error || 'Cannot call next customer');
+    }
+  };
+  const handleTokenAction = async (tokenId, action) => {
+    setError('');
+    setMsg('');
+    await axios.patch(`${API_URL}/api/operator/shops/${shopId}/tokens/${tokenId}`, { action }, { headers });
+    loadReports();
+  };
+  const updateReconciliationCount = async () => {
+    setError('');
+    setMsg('');
+    await axios.patch(
+      `${API_URL}/api/operator/shops/${shopId}/controls`,
+      { physical_headcount_reported: Number(physicalCount) },
+      { headers }
+    );
+    setMsg('Physical headcount updated.');
+  };
+  const togglePause = async (customReason = null) => {
+    setError('');
+    setMsg('');
+    const nextPaused = queueData.shop.is_paused !== 1;
+    await axios.patch(
+      `${API_URL}/api/operator/shops/${shopId}/controls`,
+      {
+        is_paused: nextPaused,
+        pause_reason: nextPaused ? (customReason || breakReason || 'Operator break') : null
+      },
+      { headers }
+    );
+    setMsg(nextPaused ? 'Service paused for break.' : 'Service resumed.');
+  };
+  const toggleRegistrations = async () => {
+    setError('');
+    setMsg('');
+    const nextAccepting = queueData.shop.accepting_tokens !== 1;
+    await axios.patch(
+      `${API_URL}/api/operator/shops/${shopId}/controls`,
+      { accepting_tokens: nextAccepting },
+      { headers }
+    );
+    setMsg(nextAccepting ? 'New registrations resumed.' : 'New registrations paused.');
+  };
+  const saveException = async (e) => {
+    e.preventDefault();
+    setError('');
+    setMsg('');
+    try {
+      const res = await axios.post(
+        `${API_URL}/api/operator/shops/${shopId}/exceptions`,
+        exceptionForm,
+        { headers }
+      );
+      setExceptionForm({ token_ref: '', exception_type: 'NO_SHOW', note: '' });
+      setMsg(
+        res.data.token
+          ? `Recorded ${exceptionForm.exception_type} for ${res.data.token}.`
+          : 'Exceptional case logged.'
+      );
+      loadReports();
+    } catch (err) {
+      setError(err.response?.data?.error || 'Could not record exception.');
+    }
+  };
+  const saveRules = async (e) => {
+    e.preventDefault();
+    setError('');
+    setMsg('');
+    try {
+      await axios.patch(
+        `${API_URL}/api/operator/shops/${shopId}/rules`,
+        rulesForm,
+        { headers }
+      );
+      setMsg('Service hours and queue rules saved.');
+      loadReports();
+    } catch (err) {
+      setError(err.response?.data?.error || 'Could not save queue rules.');
+    }
+  };
+  const downloadQrSvg = () => {
+    const svg = qrWrapperRef.current?.querySelector('svg');
+    if (!svg) return;
+    const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${queueData.shop.code}-qr.svg`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+  if (!queueData) {
+    return <div className="polaris-main">Loading shop dashboard...</div>;
+  }
+  const acceptingRegistrations = Number(queueData.shop.accepting_tokens) === 1;
+  const activeTokens = [...queueData.serving, ...queueData.waiting];
+  const filteredWaiting = queueData.waiting.filter((tok) => {
+    if (presenceFilter === 'PRESENT' && !tok.is_physically_present) return false;
+    if (presenceFilter === 'REMOTE' && tok.is_physically_present) return false;
+    const q = tableSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (tok.token_number || '').toLowerCase().includes(q) ||
+      (tok.customer_name || '').toLowerCase().includes(q) ||
+      (tok.customer_ref || '').toLowerCase().includes(q)
+    );
+  });
+  return (
+    <div className="polaris-shell">
+      <aside className="polaris-sidebar">
+        <div className="polaris-side-group">
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'queue' ? 'is-active' : ''}`}
+            onClick={() => openTab('queue')}
+          >
+            Waiting queue
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'lookup' ? 'is-active' : ''}`}
+            onClick={() => openTab('lookup')}
+          >
+            Token lookup
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'walkin' ? 'is-active' : ''}`}
+            onClick={() => openTab('walkin')}
+          >
+            Walk-in &amp; headcount
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'exceptions' ? 'is-active' : ''}`}
+            onClick={() => openTab('exceptions')}
+          >
+            Breaks &amp; exceptions
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'rules' ? 'is-active' : ''}`}
+            onClick={() => openTab('rules')}
+          >
+            Hours &amp; rules
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'reports' ? 'is-active' : ''}`}
+            onClick={() => openTab('reports')}
+          >
+            Daily &amp; history
+          </button>
+          <button
+            type="button"
+            className={`polaris-nav-item ${activeNav === 'qr' ? 'is-active' : ''}`}
+            onClick={() => openTab('qr')}
+          >
+            Shop QR code
+          </button>
+        </div>
+        <div className="polaris-side-footer">
+          <small>{queueData.shop.code}</small>
+        </div>
+      </aside>
+      <main className="polaris-main">
+        <div className="polaris-header">
+          <h1>{PAGE_TITLES[activeNav]}</h1>
+          <div className="polaris-header-actions">
+            <button type="button" className="polaris-btn-secondary" onClick={toggleRegistrations}>
+              {acceptingRegistrations ? 'Pause registrations' : 'Resume registrations'}
+            </button>
+            <button type="button" className="polaris-btn-secondary" onClick={() => togglePause()}>
+              {queueData.shop.is_paused === 1 ? 'Resume service' : 'Start break'}
+            </button>
+            <button
+              type="button"
+              className="polaris-btn-primary"
+              onClick={handleCallNext}
+              disabled={queueData.serving.length > 0 || queueData.waiting.length === 0 || queueData.shop.is_paused === 1}
+            >
+              Call next
+            </button>
+          </div>
+        </div>
+        {msg && <div className="polaris-banner-ok">{msg}</div>}
+        {error && <div className="polaris-banner-err">{error}</div>}
+        {queueData.stats.reconciliationWarning && (
+          <div className="polaris-banner-err">
+            {queueData.stats.unrecordedPhysicalCount} person(s) waiting physically without a digital token.
+          </div>
+        )}
+        {activeNav === 'queue' && (
+          <>
+            <div className="polaris-overview-grid">
+              <div className="polaris-stats-2x2">
+                <div className="polaris-card">
+                  <span className="polaris-card-title">Now serving</span>
+                  <strong className="polaris-card-metric">
+                    {queueData.serving[0]?.token_number || '—'}
+                  </strong>
+                </div>
+                <div className="polaris-card">
+                  <span className="polaris-card-title">People waiting</span>
+                  <strong className="polaris-card-metric">
+                    {queueData.stats.totalWaiting} tokens
+                  </strong>
+                </div>
+                <div className="polaris-card">
+                  <span className="polaris-card-title">Registrations</span>
+                  <strong className="polaris-card-metric">
+                    {acceptingRegistrations ? 'Accepting' : 'Paused'}
+                  </strong>
+                </div>
+                <div className="polaris-card">
+                  <span className="polaris-card-title">Completed today</span>
+                  <strong className="polaris-card-metric">
+                    {queueData.stats.completedToday} served
+                  </strong>
+                </div>
+              </div>
+              <div className="polaris-card polaris-recent-card">
+                <div className="polaris-recent-head">
+                  <span className="polaris-card-title">Active counter</span>
+                  <span className="polaris-muted">{queueData.stats.avgServiceMins}m avg</span>
+                </div>
+                {queueData.serving.length > 0 ? (
+                  queueData.serving.map((tok) => (
+                    <div key={tok.id} style={{ marginBottom: '8px' }}>
+                      <div className="polaris-link-row">
+                        <strong>{tok.token_number} ({tok.customer_ref})</strong>
+                        <span className="polaris-muted">Serving</span>
+                      </div>
+                      <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="polaris-btn-primary"
+                          onClick={() => handleTokenAction(tok.id, 'COMPLETED')}
+                        >
+                          Complete
+                        </button>
+                        <button
+                          type="button"
+                          className="polaris-btn-secondary"
+                          onClick={() => handleTokenAction(tok.id, 'NO_SHOW')}
+                        >
+                          Missed turn
+                        </button>
+                        <button
+                          type="button"
+                          className="polaris-btn-secondary"
+                          onClick={() => handleTokenAction(tok.id, 'CANCELLED')}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <p className="polaris-muted">Counter is free. Click Call next to serve.</p>
+                )}
+                <button
+                  type="button"
+                  className="polaris-text-link"
+                  onClick={() => openTab('exceptions')}
+                >
+                  Log break or exception
+                </button>
+              </div>
+            </div>
+            <div className="polaris-card polaris-table-card">
+              <div className="polaris-toolbar">
+                <div className="polaris-tabs">
+                  {['ALL', 'PRESENT', 'REMOTE'].map((tab) => (
+                    <button
+                      key={tab}
+                      type="button"
+                      className={`polaris-tab ${presenceFilter === tab ? 'is-active' : ''}`}
+                      onClick={() => setPresenceFilter(tab)}
+                    >
+                      {tab === 'ALL' ? 'All' : tab === 'PRESENT' ? 'Present' : 'En route'}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="search"
+                  className="polaris-search"
+                  placeholder="Filter by token, name, or ref..."
+                  value={tableSearch}
+                  onChange={(e) => setTableSearch(e.target.value)}
+                />
+              </div>
+              <table className="polaris-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Citizen / ref</th>
+                    <th>Ahead / est.</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredWaiting.map((tok) => (
+                    <tr key={tok.id}>
+                      <td><strong>{tok.token_number}</strong></td>
+                      <td>{tok.customer_name} ({tok.customer_ref})</td>
+                      <td>{tok.peopleAhead} ahead ({tok.estimatedWaitMins !== null ? `${tok.estimatedWaitMins}m` : 'Paused'})</td>
+                      <td>{tok.turnAlert === 'APPROACHING' ? 'Approaching' : (tok.is_physically_present ? 'Present' : 'En route')}</td>
+                      <td>
+                        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                          {!tok.is_physically_present && (
+                            <button
+                              type="button"
+                              className="polaris-btn-secondary"
+                              style={{ padding: '4px 8px' }}
+                              onClick={() => handleTokenAction(tok.id, 'ARRIVED')}
+                            >
+                              Arrived
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="polaris-btn-secondary"
+                            style={{ padding: '4px 8px' }}
+                            onClick={() => handleTokenAction(tok.id, 'NO_SHOW')}
+                          >
+                            Missed turn
+                          </button>
+                          <button
+                            type="button"
+                            className="polaris-btn-secondary"
+                            style={{ padding: '4px 8px' }}
+                            onClick={() => handleTokenAction(tok.id, 'CANCELLED')}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {activeNav === 'lookup' && (
+          <div className="polaris-card polaris-section-card">
+            <form onSubmit={handleLookupSubmit} className="polaris-lookup-row">
+              <input
+                type="text"
+                className="polaris-input-compact"
+                placeholder="Reference or Token # (e.g., SLIP-101 or R-001)"
+                value={lookupRef}
+                onChange={(e) => setLookupRef(e.target.value)}
+                required
+              />
+              <button type="submit" className="polaris-btn-primary">Track token</button>
+              {trackedToken && (
+                <button type="button" className="polaris-btn-secondary" onClick={clearLookup}>
+                  Clear
+                </button>
+              )}
+            </form>
+            {activeTokens.length > 0 && (
+              <div className="polaris-chip-row">
+                {activeTokens.map((tok) => (
+                  <button
+                    key={tok.id}
+                    type="button"
+                    className={`polaris-chip ${tok.status === 'SERVING' ? 'is-serving' : ''}`}
+                    onClick={() => {
+                      setLookupRef(tok.token_number);
+                      fetchTrackedToken(tok.token_number);
+                    }}
+                  >
+                    {tok.token_number} ({tok.status === 'SERVING' ? 'Serving' : `${tok.peopleAhead} ahead`})
+                  </button>
+                ))}
+              </div>
+            )}
+            {trackedToken && (
+              <div className={`token-card ${trackedToken.status === 'SERVING' ? 'serving-highlight' : ''}`}>
+                <strong>Token {trackedToken.token_number} ({trackedToken.customer_ref})</strong>
+                <p>
+                  Date: <strong>{formatDateDMY(trackedToken.queue_date || trackedToken.registered_at)}</strong> | Status: {trackedToken.status} | People Ahead: {trackedToken.peopleAhead} | Est. Wait: {trackedToken.estimatedWaitMins !== null ? `${trackedToken.estimatedWaitMins} mins` : 'Paused'}
+                </p>
+                {trackedToken.status === 'SERVING' && (
+                  <div className="alert-info">Now being served at the counter.</div>
+                )}
+                {trackedToken.status === 'WAITING' && trackedToken.turnAlert === 'APPROACHING' && (
+                  <div className="alert-warning">Turn approaching soon — ask citizen to stand near the counter.</div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+        {activeNav === 'walkin' && (
+          <div className="admin-grid">
+            <form onSubmit={handleWalkIn} className="polaris-card polaris-section-card">
+              <h3>Register walk-in / assisted citizen</h3>
+              <input
+                type="text"
+                placeholder="Citizen Name"
+                value={walkinName}
+                onChange={(e) => setWalkinName(e.target.value)}
+              />
+              <input
+                type="text"
+                placeholder="Slip / Ref # (Optional)"
+                value={walkinRef}
+                onChange={(e) => setWalkinRef(e.target.value)}
+              />
+              <button type="submit" className="polaris-btn-primary">Add walk-in token</button>
+            </form>
+            <div className="polaris-card polaris-section-card">
+              <h3>Physical queue reconciliation</h3>
+              <p className="polaris-muted">
+                Digital present: {queueData.stats.physicallyPresentWaiting + queueData.serving.length} | Remote en route: {queueData.stats.remoteNotYetArrived}
+              </p>
+              <input
+                type="number"
+                min="0"
+                value={physicalCount}
+                onChange={(e) => setPhysicalCount(e.target.value)}
+              />
+              <button type="button" className="polaris-btn-secondary" onClick={updateReconciliationCount}>
+                Update headcount
+              </button>
+            </div>
+          </div>
+        )}
+        {activeNav === 'exceptions' && (
+          <>
+            <div className="admin-grid">
+              <div className="polaris-card polaris-section-card">
+                <h3>Break &amp; registration controls</h3>
+                <p className="polaris-muted">
+                  Service: {queueData.shop.is_paused === 1 ? `Paused (${queueData.shop.pause_reason || 'Break'})` : 'Active'} | Registrations: {acceptingRegistrations ? 'Open' : 'Paused'}
+                </p>
+                <input
+                  type="text"
+                  placeholder="Break reason (e.g., Lunch, weighing scale check)"
+                  value={breakReason}
+                  onChange={(e) => setBreakReason(e.target.value)}
+                />
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '6px' }}>
+                  <button type="button" className="polaris-btn-primary" onClick={() => togglePause(breakReason)}>
+                    {queueData.shop.is_paused === 1 ? 'Resume service' : 'Pause for break'}
+                  </button>
+                  <button type="button" className="polaris-btn-secondary" onClick={toggleRegistrations}>
+                    {acceptingRegistrations ? 'Pause registrations' : 'Resume registrations'}
+                  </button>
+                </div>
+              </div>
+              <form onSubmit={saveException} className="polaris-card polaris-section-card">
+                <h3>Handle cancellation, missed turn, or exception</h3>
+                <input
+                  type="text"
+                  placeholder="Token # or Ref (optional, e.g., R-001)"
+                  value={exceptionForm.token_ref}
+                  onChange={(e) => setExceptionForm({ ...exceptionForm, token_ref: e.target.value })}
+                />
+                <select
+                  value={exceptionForm.exception_type}
+                  onChange={(e) => setExceptionForm({ ...exceptionForm, exception_type: e.target.value })}
+                >
+                  <option value="NO_SHOW">Missed turn (No-show)</option>
+                  <option value="CANCELLED">Cancellation</option>
+                  <option value="REQUEUE">Re-queue citizen who returned</option>
+                  <option value="EXCEPTIONAL_CASE">Exceptional case (senior / emergency)</option>
+                </select>
+                <input
+                  type="text"
+                  placeholder="Reason / note"
+                  value={exceptionForm.note}
+                  onChange={(e) => setExceptionForm({ ...exceptionForm, note: e.target.value })}
+                  required
+                />
+                <button type="submit" className="polaris-btn-primary">Record exception</button>
+              </form>
+            </div>
+            <div className="polaris-card polaris-table-card" style={{ marginTop: '14px' }}>
+              <div className="polaris-toolbar">
+                <strong>Recent exception &amp; rule events</strong>
+              </div>
+              <table className="polaris-table">
+                <thead>
+                  <tr>
+                    <th>Time (IST)</th>
+                    <th>Event</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(reports?.exceptions || []).map((ev) => (
+                    <tr key={ev.id}>
+                      <td>{formatDateDMY(ev.created_at, true)}</td>
+                      <td><strong>{ev.action}</strong></td>
+                      <td>{ev.details}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {activeNav === 'rules' && (
+          <form onSubmit={saveRules} className="polaris-card polaris-section-card" style={{ maxWidth: '540px' }}>
+            <h3>Service hours &amp; queue rules</h3>
+            <label>Service hours</label>
+            <input
+              type="text"
+              placeholder="e.g., 08:00-13:00, 16:00-20:00"
+              value={rulesForm.service_hours}
+              onChange={(e) => setRulesForm({ ...rulesForm, service_hours: e.target.value })}
+              required
+            />
+            <label>Active counters</label>
+            <input
+              type="number"
+              min="1"
+              max="20"
+              value={rulesForm.counter_count}
+              onChange={(e) => setRulesForm({ ...rulesForm, counter_count: Number(e.target.value) })}
+              required
+            />
+            <label>Remote arrival deadline (minutes)</label>
+            <input
+              type="number"
+              min="5"
+              max="180"
+              value={rulesForm.remote_arrival_deadline_mins}
+              onChange={(e) => setRulesForm({ ...rulesForm, remote_arrival_deadline_mins: Number(e.target.value) })}
+              required
+            />
+            <label>Daily token cap</label>
+            <input
+              type="number"
+              min="10"
+              max="2000"
+              value={rulesForm.max_daily_tokens}
+              onChange={(e) => setRulesForm({ ...rulesForm, max_daily_tokens: Number(e.target.value) })}
+              required
+            />
+            <button type="submit" className="polaris-btn-primary">Save rules</button>
+          </form>
+        )}
+        {activeNav === 'reports' && (
+          <>
+            <div className="polaris-stats-2x2" style={{ marginBottom: '14px' }}>
+              <div className="polaris-card">
+                <span className="polaris-card-title">Issued today ({formatDateDMY(reports?.today)})</span>
+                <strong className="polaris-card-metric">{reports?.dailySummary?.total || 0} tokens</strong>
+              </div>
+              <div className="polaris-card">
+                <span className="polaris-card-title">Completed today</span>
+                <strong className="polaris-card-metric">{reports?.dailySummary?.completed || 0} served</strong>
+              </div>
+              <div className="polaris-card">
+                <span className="polaris-card-title">Cancelled / missed</span>
+                <strong className="polaris-card-metric">
+                  {(reports?.dailySummary?.cancelled || 0) + (reports?.dailySummary?.no_show || 0)} tokens
+                </strong>
+              </div>
+              <div className="polaris-card">
+                <span className="polaris-card-title">Walk-in vs remote</span>
+                <strong className="polaris-card-metric">
+                  {reports?.dailySummary?.walk_ins || 0} walk-in / {reports?.dailySummary?.remote || 0} remote
+                </strong>
+              </div>
+            </div>
+            <div className="polaris-card polaris-table-card">
+              <div className="polaris-toolbar">
+                <strong>Historical daily report (last 30 active days)</strong>
+              </div>
+              <table className="polaris-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Completed</th>
+                    <th>Cancelled</th>
+                    <th>Missed</th>
+                    <th>Avg mins</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(reports?.history || []).map((row) => (
+                    <tr key={row.queue_date}>
+                      <td><strong>{formatDateDMY(row.queue_date)}</strong></td>
+                      <td>{row.total}</td>
+                      <td>{row.completed || 0}</td>
+                      <td>{row.cancelled || 0}</td>
+                      <td>{row.no_show || 0}</td>
+                      <td>{row.avg_mins ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {activeNav === 'qr' && (
+          <div className="polaris-card polaris-section-card" style={{ textAlign: 'center' }} ref={qrWrapperRef}>
+            <span className="polaris-card-title">Entrance QR code — {queueData.shop.code}</span>
+            <p className="polaris-muted">{queueData.shop.name} | Hours: {queueData.shop.service_hours || '08:00-13:00, 16:00-20:00'}</p>
+            <div style={{ margin: '12px 0' }}>
+              <QRCodeSVG value={publicQrUrl} size={180} />
+            </div>
+            <p className="polaris-muted">{publicQrUrl}</p>
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '10px' }}>
+              <button type="button" className="polaris-btn-primary" onClick={downloadQrSvg}>
+                Download QR (SVG)
+              </button>
+              <button type="button" className="polaris-btn-secondary" onClick={() => window.print()}>
+                Print poster
+              </button>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+================
+File: src/App.css
+================
+:root {
+  --primary: #1d4ed8;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+}
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 24px; background: #0f172a; color: white;
+}
+.brand { font-weight: 700; font-size: 1.15rem; }
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.subtitle { margin-top: -10px; color: #475569; }
+.disclaimer-box {
+  background: #e0f2fe; color: #075985; padding: 10px 14px;
+  border-radius: 8px; font-size: 0.88rem; margin-bottom: 16px;
+}
+.alert-warning {
+  background: var(--warning-bg); color: var(--warning-text);
+  padding: 12px; border-radius: 8px; margin: 12px 0; font-weight: 500;
+}
+.alert-info {
+  background: #dcfce7; color: #166534; padding: 12px; border-radius: 8px; margin: 12px 0;
+}
+.error-text { color: var(--danger); font-weight: 600; }
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin: 16px 0 8px;
+}
+.metric-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.metric-card span { display: block; font-size: 0.9rem; color: #64748b; }
+.metric-card strong { display: block; font-size: 1.8rem; margin-top: 6px; color: var(--primary); }
+.token-card {
+  background: var(--card); border: 2px solid var(--primary);
+  border-radius: 12px; padding: 20px; margin-top: 20px;
+}
+.serving-highlight { border-color: var(--success); background: #f0fdf4; }
+.token-form, .reconciliation-panel, .serving-panel, .walkin-form {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px; margin-top: 18px;
+}
+input, select {
+  width: 100%; padding: 10px 12px; margin: 8px 0;
+  border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;
+}
+button {
+  padding: 10px 16px; border: none; border-radius: 6px;
+  font-weight: 600; cursor: pointer; font-size: 0.95rem;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primary-btn, .token-form button { background: var(--primary); color: white; }
+.secondary-btn { background: #334155; color: white; }
+.lang-btn { background: #0f172a; color: white; }
+.success-btn { background: var(--success); color: white; margin-right: 8px; }
+.danger-btn { background: var(--danger); color: white; }
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.qr-box { text-align: center; background: white; padding: 10px; border: 1px solid var(--border); border-radius: 8px; }
+.qr-box small { display: block; margin-top: 4px; color: #475569; }
+.inline-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.active-service-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.queue-table { width: 100%; border-collapse: collapse; background: white; margin-top: 10px; }
+.queue-table th, .queue-table td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+.queue-table th { background: #f1f5f9; }
+.queue-table button { margin-right: 6px; padding: 6px 10px; font-size: 0.85rem; }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.small-note { font-size: 0.82rem; color: #64748b; }
+.polaris-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 56px);
+  background: #f1f1f1;
+  color: #303030;
+}
+.polaris-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ebebeb;
+  border-right: 1px solid #dedede;
+  padding: 12px 8px;
+}
+.polaris-side-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.polaris-nav-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #303030;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.polaris-nav-item:hover {
+  background: #e2e2e2;
+}
+.polaris-nav-item.is-active {
+  background: #fafafa;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+.polaris-side-footer {
+  padding: 8px 10px;
+  color: #616161;
+  border-top: 1px solid #dedede;
+}
+.polaris-main {
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+.polaris-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.polaris-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: #303030;
+}
+.polaris-header-actions {
+  display: flex;
+  gap: 8px;
+}
+.polaris-btn-primary {
+  background: #303030;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+  box-shadow: inset 0 -1px 0 #000000;
+}
+.polaris-btn-secondary {
+  background: #ffffff;
+  color: #303030;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #d4d4d4;
+}
+.polaris-banner-ok {
+  background: #e3f5ec;
+  color: #0c5132;
+  border: 1px solid #b5e2cc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.polaris-banner-err {
+  background: #fee9e8;
+  color: #8e1f0b;
+  border: 1px solid #f7c3c0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.polaris-overview-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.polaris-stats-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.polaris-card {
+  background: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 0 rgba(26, 26, 26, 0.06);
+}
+.polaris-card-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #303030;
+  margin-bottom: 8px;
+}
+.polaris-card-metric {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4a4a4a;
+}
+.polaris-recent-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.polaris-recent-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.polaris-recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.polaris-link-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: transparent;
+  color: #303030;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 0;
+  border-radius: 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+.polaris-text-link {
+  align-self: flex-start;
+  background: transparent;
+  color: #005bd3;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 2px 0 0;
+}
+.polaris-muted {
+  color: #616161;
+  font-size: 0.8rem;
+  margin: 4px 0;
+}
+.polaris-table-card {
+  padding: 0;
+  overflow-x: auto;
+}
+.polaris-section-card {
+  margin-bottom: 14px;
+}
+.polaris-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #ebebeb;
+  flex-wrap: wrap;
+}
+.polaris-tabs {
+  display: flex;
+  gap: 4px;
+}
+.polaris-tab {
+  background: transparent;
+  color: #616161;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+.polaris-tab.is-active {
+  background: #ebebeb;
+  color: #303030;
+  font-weight: 600;
+}
+.polaris-search,
+.polaris-input-compact {
+  width: 240px;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+}
+.polaris-mini-select {
+  width: auto;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  background: #ffffff;
+}
+.polaris-lookup-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 4px;
+  flex-wrap: wrap;
+}
+.polaris-chip-row {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px 4px;
+  flex-wrap: wrap;
+}
+.polaris-chip {
+  background: #f1f1f1;
+  color: #303030;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.polaris-chip.is-serving {
+  background: #e3f5ec;
+  color: #0c5132;
+}
+.polaris-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+.polaris-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #616161;
+  background: #f7f7f7;
+  padding: 8px 14px;
+  border-bottom: 1px solid #ebebeb;
+}
+.polaris-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #f1f1f1;
+  color: #303030;
+}
+@media (max-width: 820px) {
+  .polaris-shell {
+    grid-template-columns: 1fr;
+  }
+  .polaris-overview-grid,
+  .polaris-stats-2x2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+================
+File: src/App.jsx
+================
+import React, { useState } from 'react';
+import CustomerView from './pages/CustomerView';
+import OperatorDashboard from './pages/OperatorDashboard';
+import AdminDashboard from './pages/AdminDashboard';
+import Login from './pages/Login';
+import './App.css';
+export default function App() {
+  const [lang, setLang] = useState('en');
+  const [auth, setAuth] = useState(() => {
+    const saved = localStorage.getItem('sq_auth');
+    return saved ? JSON.parse(saved) : null;
+  });
+  const [showLogin, setShowLogin] = useState(false);
+  const handleLogout = () => {
+    localStorage.removeItem('sq_auth');
+    setAuth(null);
+    setShowLogin(false);
+  };
+  return (
+    <div>
+      <nav className="navbar">
+        <span className="brand">Silent Queue</span>
+        <div>
+          {auth ? (
+            <>
+              <span style={{ marginRight: '12px' }}>{auth.user.name} ({auth.user.role})</span>
+              <button className="secondary-btn" onClick={handleLogout}>Logout</button>
+            </>
+          ) : (
+            <button className="secondary-btn" onClick={() => setShowLogin(!showLogin)}>
+              {showLogin ? 'Customer View' : 'Staff / Admin Login'}
+            </button>
+          )}
+        </div>
+      </nav>
+      {auth ? (
+        auth.user.role === 'ADMIN' ? <AdminDashboard auth={auth} /> : <OperatorDashboard auth={auth} />
+      ) : showLogin ? (
+        <Login onLoginSuccess={(data) => { setAuth(data); setShowLogin(false); }} onBack={() => setShowLogin(false)} />
+      ) : (
+        <CustomerView lang={lang} setLang={setLang} />
+      )}
+    </div>
+  );
+}
+
+================
+File: src/index.css
+================
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+body {
+  margin: 0;
+}
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+================
+File: src/main.jsx
+================
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+================
+File: .gitignore
+================
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+================
+File: .oxlintrc.json
+================
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+
+================
+File: frontend.txt
+================
+This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+The content has been processed where comments have been removed, empty lines have been removed.
+
+================================================================
+File Summary
+================================================================
+
+Purpose:
+--------
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+
+File Format:
+------------
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  a. A separator line (================)
+  b. The file path (File: path/to/file)
+  c. Another separator line
+  d. The full contents of the file
+  e. A blank line
+
+Usage Guidelines:
+-----------------
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+
+Notes:
+------
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: frontend/**
+- Files matching these patterns are excluded: **/node_modules/**, **/package-lock.json, **/.env, **/dist/**, **/build/**
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Code comments have been removed from supported file types
+- Empty lines have been removed from all files
+- Files are sorted by Git change count (files with more changes are at the bottom)
+
+
+================================================================
+Directory Structure
+================================================================
+
+
+================================================================
+Files
+================================================================
+
+
+
+
+
+================================================================
+End of Codebase
+================================================================
+
+================
+File: index.html
+================
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+================
+File: package.json
+================
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "vite": "^8.4.0"
+  }
+}
+
+================
+File: README.md
+================
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+================
+File: vite.config.js
+================
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+export default defineConfig({
+  plugins: [react()],
+})
+
+
+
+
+
+================================================================
+End of Codebase
+================================================================

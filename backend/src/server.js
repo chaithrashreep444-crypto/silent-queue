@@ -1,3 +1,4 @@
+import fs from 'fs';
 import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
@@ -550,146 +551,52 @@ app.delete('/api/admin/users/:userId', authenticate, requireRole('ADMIN'), async
   }
 });
 
-async function ensureOperatorRuleColumns() {
+async function bootstrapDatabase() {
   const db = await getDb();
-  const cols = await db.all('PRAGMA table_info(shops)');
-  const names = cols.map((c) => c.name);
-  if (!names.includes('service_hours')) {
+  const schema = fs.readFileSync(new URL('./db/schema.sql', import.meta.url), 'utf8');
+  await db.exec(schema);
+
+  const shopCols = (await db.all('PRAGMA table_info(shops)')).map((c) => c.name);
+  if (!shopCols.includes('service_hours')) {
     await db.exec(`ALTER TABLE shops ADD COLUMN service_hours TEXT DEFAULT '08:00-13:00, 16:00-20:00';`);
   }
-  if (!names.includes('max_daily_tokens')) {
+  if (!shopCols.includes('max_daily_tokens')) {
     await db.exec(`ALTER TABLE shops ADD COLUMN max_daily_tokens INTEGER DEFAULT 200;`);
   }
-}
-ensureOperatorRuleColumns().catch((err) => console.error('Column check failed:', err.message));
 
-app.patch('/api/operator/shops/:shopId/rules', authenticate, requireRole('OPERATOR', 'ADMIN'), async (req, res) => {
-  if (req.user.role === 'OPERATOR' && req.user.shopId !== req.params.shopId) {
-    return res.status(403).json({ error: 'Not assigned to this shop' });
+  const userCols = (await db.all('PRAGMA table_info(users)')).map((c) => c.name);
+  if (!userCols.includes('permissions_json')) {
+    await db.exec('ALTER TABLE users ADD COLUMN permissions_json TEXT;');
   }
-  const db = await getDb();
-  const existing = await db.get('SELECT * FROM shops WHERE id = ?', [req.params.shopId]);
-  if (!existing) return res.status(404).json({ error: 'Shop not found' });
 
-  const serviceHours = String(req.body.service_hours ?? existing.service_hours ?? '08:00-13:00, 16:00-20:00').trim();
-  const counterCount = Math.min(20, Math.max(1, Number(req.body.counter_count ?? existing.counter_count ?? 1)));
-  const deadlineMins = Math.min(180, Math.max(5, Number(req.body.remote_arrival_deadline_mins ?? existing.remote_arrival_deadline_mins ?? 20)));
-  const maxDaily = Math.min(2000, Math.max(10, Number(req.body.max_daily_tokens ?? existing.max_daily_tokens ?? 200)));
-
+  const shopId = 'shop-ramanagara-01';
   await db.run(
-    `UPDATE shops
-     SET service_hours = ?, counter_count = ?, remote_arrival_deadline_mins = ?, max_daily_tokens = ?
-     WHERE id = ?`,
-    [serviceHours, counterCount, deadlineMins, maxDaily, req.params.shopId]
-  );
-
-  await db.run(
-    'INSERT INTO audit_logs (id, shop_id, actor_id, action, details) VALUES (?, ?, ?, ?, ?)',
-    [uuidv4(), req.params.shopId, req.user.id, 'RULES_UPDATED', `Hours: ${serviceHours}, Counters: ${counterCount}, Deadline: ${deadlineMins}m, Cap: ${maxDaily}`]
-  );
-
-  await broadcastShopUpdate(req.params.shopId);
-  return res.json({ success: true });
-});
-
-app.post('/api/operator/shops/:shopId/exceptions', authenticate, requireRole('OPERATOR', 'ADMIN'), async (req, res) => {
-  if (req.user.role === 'OPERATOR' && req.user.shopId !== req.params.shopId) {
-    return res.status(403).json({ error: 'Not assigned to this shop' });
-  }
-  const db = await getDb();
-  const tokenRef = String(req.body.token_ref || '').trim().toUpperCase();
-  const exceptionType = String(req.body.exception_type || 'EXCEPTIONAL_CASE').trim().toUpperCase();
-  const note = String(req.body.note || '').trim();
-
-  if (!note) {
-    return res.status(400).json({ error: 'Enter a short reason for this exception or break.' });
-  }
-
-  let affectedToken = null;
-  if (tokenRef) {
-    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Calcutta' });
-    affectedToken = await db.get(
-      `SELECT * FROM tokens
-       WHERE shop_id = ? AND queue_date = ? AND (UPPER(token_number) = ? OR UPPER(customer_ref) = ?)
-       ORDER BY registered_at DESC LIMIT 1`,
-      [req.params.shopId, today, tokenRef, tokenRef]
-    );
-
-    if (affectedToken && ['CANCELLED', 'NO_SHOW'].includes(exceptionType)) {
-      await updateTokenStatus(affectedToken.id, req.params.shopId, exceptionType, req.user.id);
-    } else if (affectedToken && exceptionType === 'REQUEUE') {
-      await db.run(
-        `UPDATE tokens SET status = 'WAITING', is_physically_present = 1, arrived_at = ? WHERE id = ?`,
-        [new Date().toISOString(), affectedToken.id]
-      );
-    }
-  }
-
-  await db.run(
-    'INSERT INTO audit_logs (id, shop_id, actor_id, action, details) VALUES (?, ?, ?, ?, ?)',
+    `INSERT OR IGNORE INTO shops (id, code, name, name_kn, address, counter_count)
+     VALUES (?, ?, ?, ?, ?, ?)`,
     [
-      uuidv4(),
-      req.params.shopId,
-      req.user.id,
-      exceptionType,
-      `${affectedToken ? `${affectedToken.token_number}: ` : ''}${note}`
+      shopId,
+      'FPS-RMG-01',
+      'Fair Price Shop #14 — Ijoor, Ramanagara',
+      'ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿ #14 — ಐಜೂರು, ರಾಮನಗರ',
+      'Main Road, Ijoor, Ramanagara, Karnataka',
+      1
     ]
   );
 
-  await broadcastShopUpdate(req.params.shopId);
-  return res.status(201).json({ success: true, token: affectedToken?.token_number || null });
-});
+  const adminHash = await bcrypt.hash('Admin@1234', 10);
+  const opHash = await bcrypt.hash('Operator@1234', 10);
 
-app.get('/api/operator/shops/:shopId/reports', authenticate, requireRole('OPERATOR', 'ADMIN'), async (req, res) => {
-  if (req.user.role === 'OPERATOR' && req.user.shopId !== req.params.shopId) {
-    return res.status(403).json({ error: 'Not assigned to this shop' });
-  }
-  const db = await getDb();
-  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Calcutta' });
-
-  const dailySummary = await db.get(
-    `SELECT
-       COUNT(*) AS total,
-       SUM(CASE WHEN status = 'COMPLETED' THEN 1 ELSE 0 END) AS completed,
-       SUM(CASE WHEN status = 'WAITING' THEN 1 ELSE 0 END) AS waiting,
-       SUM(CASE WHEN status = 'SERVING' THEN 1 ELSE 0 END) AS serving,
-       SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END) AS cancelled,
-       SUM(CASE WHEN status = 'NO_SHOW' THEN 1 ELSE 0 END) AS no_show,
-       SUM(CASE WHEN source = 'WALK_IN' THEN 1 ELSE 0 END) AS walk_ins,
-       SUM(CASE WHEN source = 'REMOTE' THEN 1 ELSE 0 END) AS remote,
-       ROUND(AVG(CASE WHEN status = 'COMPLETED' THEN service_duration_secs END) / 60.0, 1) AS avg_mins
-     FROM tokens
-     WHERE shop_id = ? AND queue_date = ?`,
-    [req.params.shopId, today]
+  await db.run(
+    `INSERT OR IGNORE INTO users (id, username, password_hash, full_name, role, assigned_shop_id)
+     VALUES (?, ?, ?, ?, 'ADMIN', NULL), (?, ?, ?, ?, 'OPERATOR', ?)`,
+    [uuidv4(), 'admin', adminHash, 'District System Admin', uuidv4(), 'operator1', opHash, 'Ramesh Kumar (FPS Operator)', shopId]
   );
+}
 
-  const history = await db.all(
-    `SELECT
-       queue_date,
-       COUNT(*) AS total,
-       SUM(CASE WHEN status = 'COMPLETED' THEN 1 ELSE 0 END) AS completed,
-       SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END) AS cancelled,
-       SUM(CASE WHEN status = 'NO_SHOW' THEN 1 ELSE 0 END) AS no_show,
-       ROUND(AVG(CASE WHEN status = 'COMPLETED' THEN service_duration_secs END) / 60.0, 1) AS avg_mins
-     FROM tokens
-     WHERE shop_id = ?
-     GROUP BY queue_date
-     ORDER BY queue_date DESC
-     LIMIT 30`,
-    [req.params.shopId]
-  );
+bootstrapDatabase()
+  .then(() => console.log('Database schema and seed ready'))
+  .catch((err) => console.error('DB bootstrap failed:', err.message));
 
-  const exceptions = await db.all(
-    `SELECT id, action, details, created_at
-     FROM audit_logs
-     WHERE shop_id = ? AND action IN ('STATUS_CANCELLED', 'STATUS_NO_SHOW', 'CANCELLED', 'NO_SHOW', 'REQUEUE', 'EXCEPTIONAL_CASE', 'RULES_UPDATED')
-     ORDER BY created_at DESC
-     LIMIT 25`,
-    [req.params.shopId]
-  );
-
-  return res.json({ today, dailySummary, history, exceptions });
-});
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => console.log(`Silent Queue API running on http://localhost:${PORT}`));

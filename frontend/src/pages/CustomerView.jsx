@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { io } from 'socket.io-client';
 import { translations } from '../i18n/translations';
@@ -41,8 +41,21 @@ export default function CustomerView({ lang, setLang }) {
     socket.emit('join:shop', selectedShopId);
     axios.get(`${API_URL}/api/shops/${selectedShopId}/queue`).then((res) => setQueueData(res.data));
     const savedRef = localStorage.getItem(`sq_ref_${selectedShopId}`);
+    
     if (savedRef) {
       setCustomerRef(savedRef);
+          axios.get(`${API_URL}/api/shops/${selectedShopId}/queue`).then((res) => setQueueData(res.data));
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('new') === '1') {
+      localStorage.removeItem(`sq_ref_${selectedShopId}`);
+      params.delete('new');
+      const nextQuery = params.toString();
+      window.history.replaceState({}, '', `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}`);
+    }
+
+    const savedRef = localStorage.getItem(`sq_ref_${selectedShopId}`);
+
       axios.get(`${API_URL}/api/shops/${selectedShopId}/tokens/lookup/${savedRef}`)
         .then((res) => setMyToken(res.data))
         .catch(() => setMyToken(null));
@@ -78,6 +91,16 @@ export default function CustomerView({ lang, setLang }) {
       setError(err.response?.data?.error || 'Unable to generate token');
     }
   };
+  const handleUseAnotherSlip = () => {
+  if (selectedShopId) {
+    localStorage.removeItem(`sq_ref_${selectedShopId}`);
+  }
+  setMyToken(null);
+  setCustomerRef('');
+  setCustomerName('');
+  setError('');
+};
+
   const peopleAheadOfMe = myToken && queueData
     ? queueData.waiting.findIndex((item) => item.id === myToken.id)
     : -1;
@@ -224,6 +247,14 @@ export default function CustomerView({ lang, setLang }) {
               {myToken.source === 'REMOTE' && !myToken.is_physically_present && (
                 <p className="polaris-muted">{t.arrivalWarning}</p>
               )}
+              <button
+              type="button"
+              className="polaris-btn-secondary"
+              style={{ marginTop: '10px' }}
+              onClick={handleUseAnotherSlip}
+            >
+              Enter another slip number
+            </button>
             </div>
           ) : remoteDisabled ? (
             <div className="polaris-card polaris-section-card">

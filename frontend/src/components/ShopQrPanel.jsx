@@ -12,7 +12,8 @@ export default function ShopQrPanel({ shopId, shop }) {
   const serviceHours = shop?.service_hours || '08:00-13:00, 16:00-20:00';
 
   const baseUrl = (import.meta.env.VITE_PUBLIC_APP_URL || window.location.origin).replace(/\/+$/, '');
-  const virtualQrUrl = `${baseUrl}/?shopId=${encodeURIComponent(activeShopId)}`;
+  const virtualQrUrl = `${baseUrl}/?shopId=${encodeURIComponent(activeShopId)}&new=1`;
+
 
   const handleCopyLink = async () => {
     try {

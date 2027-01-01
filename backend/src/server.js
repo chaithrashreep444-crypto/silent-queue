@@ -557,9 +557,6 @@ async function bootstrapDatabase() {
   await db.exec(schema);
 
   const shopCols = (await db.all('PRAGMA table_info(shops)')).map((c) => c.name);
-  if (!shopCols.includes('service_hours')) {
-    await db.exec(`ALTER TABLE shops ADD COLUMN service_hours TEXT DEFAULT '08:00-13:00, 16:00-20:00';`);
-  }
   if (!shopCols.includes('max_daily_tokens')) {
     await db.exec(`ALTER TABLE shops ADD COLUMN max_daily_tokens INTEGER DEFAULT 200;`);
   }

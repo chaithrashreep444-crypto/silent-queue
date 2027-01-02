@@ -1,12 +1,17 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import pg from 'pg';
-import crypto from 'crypto';
+import bcrypt from 'bcryptjs';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
 const { Pool } = pg;
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 let dbInstance = null;
 let initPromise = null;
@@ -44,12 +49,6 @@ function normalizeSqlForPg(sql) {
   );
 }
 
-function hashPasswordScrypt(password) {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const hash = crypto.scryptSync(password, salt, 64).toString('hex');
-  return `${salt}:${hash}`;
-}
-
 function createPgAdapter(pool) {
   return {
     dialect: 'postgres',
@@ -67,13 +66,8 @@ function createPgAdapter(pool) {
     async run(sql, params = []) {
       const args = Array.isArray(params) ? params : [params];
       let query = normalizeSqlForPg(sql);
-      const isInsert = /^\s*INSERT\b/i.test(query);
       if (/INSERT\s+OR\s+IGNORE\s+INTO/i.test(sql) && !/ON\s+CONFLICT/i.test(query)) {
         query = query.replace(/;\s*$/, '') + ' ON CONFLICT DO NOTHING';
-      }
-      if (isInsert && !/\bRETURNING\b/i.test(query)) {
-        const res = await pool.query(query, args);
-        return { changes: res.rowCount ?? 0, lastID: undefined };
       }
       const res = await pool.query(query, args);
       return {
@@ -88,30 +82,25 @@ function createPgAdapter(pool) {
 }
 
 async function ensureSchemaAndSeed(db) {
-  await db.exec(`
-    CREATE TABLE IF NOT EXISTS shops (
-      id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
-      name_kn TEXT,
-      category TEXT,
-      address TEXT,
-      is_open INTEGER DEFAULT 1,
-      max_daily_tokens INTEGER,
-      created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+  if (db.dialect === 'postgres') {
+    const codeCol = await db.get(
+      `SELECT column_name
+       FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'shops' AND column_name = 'code'`
     );
-  `);
+    if (!codeCol) {
+      await db.exec('DROP TABLE IF EXISTS audit_logs, tokens, daily_sequences, users, shops CASCADE;');
+    }
+  }
 
-  await db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
-      id TEXT PRIMARY KEY,
-      username TEXT UNIQUE NOT NULL,
-      password_hash TEXT NOT NULL,
-      role TEXT NOT NULL,
-      shop_id TEXT,
-      permissions_json TEXT,
-      created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
-    );
-  `);
+  const schemaPath = path.join(__dirname, 'schema.sql');
+  const schemaSql = fs.readFileSync(schemaPath, 'utf8');
+  await db.exec(schemaSql);
+
+  if (db.dialect === 'postgres') {
+    await db.exec('ALTER TABLE shops ADD COLUMN IF NOT EXISTS max_daily_tokens INTEGER;');
+    await db.exec('ALTER TABLE users ADD COLUMN IF NOT EXISTS permissions_json TEXT;');
+  }
 
   const ramanagaraNameKn =
     '\u0CB0\u0CBE\u0CAE\u0CA8\u0C97\u0CB0 \u0C9C\u0CA8\u0CB8\u0CC7\u0CB5\u0CBE \u0C95\u0CC7\u0C82\u0CA6\u0CCD\u0CB0';
@@ -119,13 +108,14 @@ async function ensureSchemaAndSeed(db) {
   const shopCountRow = await db.get('SELECT COUNT(*) AS cnt FROM shops');
   if (Number(shopCountRow?.cnt || 0) === 0) {
     await db.run(
-      `INSERT INTO shops (id, name, name_kn, category, address, is_open)
-       VALUES (?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO shops (id, code, name, name_kn, category, address, is_open)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         'shop-ramanagara-01',
+        'RMN-01',
         'Ramanagara Janaseva Kendra',
         ramanagaraNameKn,
-        'Government Service',
+        'RATION_SHOP',
         'Ramanagara, Karnataka',
         1,
       ]
@@ -141,22 +131,25 @@ async function ensureSchemaAndSeed(db) {
   if (Number(userCountRow?.cnt || 0) === 0) {
     const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'Admin@1234';
     const operatorPassword = process.env.SEED_OPERATOR_PASSWORD || 'Operator@1234';
+    const adminHash = await bcrypt.hash(adminPassword, 10);
+    const operatorHash = await bcrypt.hash(operatorPassword, 10);
 
     await db.run(
-      `INSERT INTO users (id, username, password_hash, role, shop_id, permissions_json)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      ['user-admin-01', 'admin', hashPasswordScrypt(adminPassword), 'admin', null, null]
+      `INSERT INTO users (id, username, password_hash, full_name, role, assigned_shop_id, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      ['user-admin-01', 'admin', adminHash, 'System Admin', 'ADMIN', null, 1]
     );
     await db.run(
-      `INSERT INTO users (id, username, password_hash, role, shop_id, permissions_json)
-       VALUES (?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO users (id, username, password_hash, full_name, role, assigned_shop_id, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         'user-operator-01',
         'operator',
-        hashPasswordScrypt(operatorPassword),
-        'operator',
+        operatorHash,
+        'Counter Operator',
+        'OPERATOR',
         'shop-ramanagara-01',
-        null,
+        1,
       ]
     );
   }

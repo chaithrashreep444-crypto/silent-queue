@@ -552,43 +552,23 @@ app.delete('/api/admin/users/:userId', authenticate, requireRole('ADMIN'), async
 });
 
 async function bootstrapDatabase() {
-  const db = await getDb();
-  const schema = fs.readFileSync(new URL('./db/schema.sql', import.meta.url), 'utf8');
-  await db.exec(schema);
+  if (process.env.DATABASE_URL) return;
+
 
   const shopCols = (await db.all('PRAGMA table_info(shops)')).map((c) => c.name);
+   if (!shopCols.includes('service_hours')) {
+    await db.exec(`ALTER TABLE shops ADD COLUMN service_hours TEXT DEFAULT '08:00-13:00, 16:00-20:00';`);
+  }
   if (!shopCols.includes('max_daily_tokens')) {
-    await db.exec(`ALTER TABLE shops ADD COLUMN max_daily_tokens INTEGER DEFAULT 200;`);
+    await db.exec('ALTER TABLE shops ADD COLUMN max_daily_tokens INTEGER;');
   }
 
   const userCols = (await db.all('PRAGMA table_info(users)')).map((c) => c.name);
   if (!userCols.includes('permissions_json')) {
     await db.exec('ALTER TABLE users ADD COLUMN permissions_json TEXT;');
   }
-
-  const shopId = 'shop-ramanagara-01';
-  await db.run(
-    `INSERT OR IGNORE INTO shops (id, code, name, name_kn, address, counter_count)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-    [
-      shopId,
-      'FPS-RMG-01',
-      'Fair Price Shop #14 â€” Ijoor, Ramanagara',
-      'à²¨à³à²¯à²¾à²¯à²¬à³†à²²à³† à²…à²‚à²—à²¡à²¿ #14 â€” à²à²œà³‚à²°à³, à²°à²¾à²®à²¨à²—à²°',
-      'Main Road, Ijoor, Ramanagara, Karnataka',
-      1
-    ]
-  );
-
-  const adminHash = await bcrypt.hash('Admin@1234', 10);
-  const opHash = await bcrypt.hash('Operator@1234', 10);
-
-  await db.run(
-    `INSERT OR IGNORE INTO users (id, username, password_hash, full_name, role, assigned_shop_id)
-     VALUES (?, ?, ?, ?, 'ADMIN', NULL), (?, ?, ?, ?, 'OPERATOR', ?)`,
-    [uuidv4(), 'admin', adminHash, 'District System Admin', uuidv4(), 'operator1', opHash, 'Ramesh Kumar (FPS Operator)', shopId]
-  );
 }
+
 
 bootstrapDatabase()
   .then(() => console.log('Database schema and seed ready'))

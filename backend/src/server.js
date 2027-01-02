@@ -552,7 +552,11 @@ app.delete('/api/admin/users/:userId', authenticate, requireRole('ADMIN'), async
 });
 
 async function bootstrapDatabase() {
-  if (process.env.DATABASE_URL) return;
+  if (process.env.DATABASE_URL) {
+  await getDb();
+  return;
+}
+
 
 
   const shopCols = (await db.all('PRAGMA table_info(shops)')).map((c) => c.name);

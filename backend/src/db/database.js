@@ -47,8 +47,13 @@ function normalizeSqlForPg(sql) {
       .replace(/\bBEGIN\s+IMMEDIATE(\s+TRANSACTION)?\b/gi, 'BEGIN')
       .replace(/INSERT\s+OR\s+IGNORE\s+INTO/gi, 'INSERT INTO')
       .replace(/DATETIME\s+DEFAULT\s+CURRENT_TIMESTAMP/gi, 'TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP')
+      .replace(
+        /DO\s+UPDATE\s+SET\s+last_sequence\s*=\s*last_sequence\s*\+\s*1/gi,
+        'DO UPDATE SET last_sequence = daily_sequences.last_sequence + 1'
+      )
   );
 }
+
 
 function createPgAdapter(pool) {
   let txClient = null;

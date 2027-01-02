@@ -44,42 +44,91 @@ function convertPlaceholders(sql) {
 function normalizeSqlForPg(sql) {
   return convertPlaceholders(
     sql
+      .replace(/\bBEGIN\s+IMMEDIATE(\s+TRANSACTION)?\b/gi, 'BEGIN')
       .replace(/INSERT\s+OR\s+IGNORE\s+INTO/gi, 'INSERT INTO')
       .replace(/DATETIME\s+DEFAULT\s+CURRENT_TIMESTAMP/gi, 'TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP')
   );
 }
 
 function createPgAdapter(pool) {
+  let txClient = null;
+  let txQueue = Promise.resolve();
+
+  const runOnExecutor = async (executor, sql, params = []) => {
+    const args = Array.isArray(params) ? params : [params];
+    let query = normalizeSqlForPg(sql);
+    if (/INSERT\s+OR\s+IGNORE\s+INTO/i.test(sql) && !/ON\s+CONFLICT/i.test(query)) {
+      query = query.replace(/;\s*$/, '') + ' ON CONFLICT DO NOTHING';
+    }
+    return executor.query(query, args);
+  };
+
+  const executeStatement = async (sql, params = []) => {
+    const trimmed = sql.trim();
+
+    if (/^BEGIN\b/i.test(trimmed)) {
+      let releaseLock;
+      const prev = txQueue;
+      txQueue = new Promise((resolve) => {
+        releaseLock = resolve;
+      });
+      await prev;
+      const client = await pool.connect();
+      client.__releaseTxLock = releaseLock;
+      txClient = client;
+      try {
+        return await client.query('BEGIN');
+      } catch (err) {
+        txClient = null;
+        client.release();
+        releaseLock();
+        throw err;
+      }
+    }
+
+    if (/^(COMMIT|END)\b/i.test(trimmed) || /^ROLLBACK\b/i.test(trimmed)) {
+      const client = txClient;
+      txClient = null;
+      if (!client) {
+        return { rows: [], rowCount: 0 };
+      }
+      const releaseLock = client.__releaseTxLock;
+      try {
+        return await client.query(/^ROLLBACK\b/i.test(trimmed) ? 'ROLLBACK' : 'COMMIT');
+      } finally {
+        client.release();
+        if (releaseLock) releaseLock();
+      }
+    }
+
+    return runOnExecutor(txClient || pool, sql, params);
+  };
+
   return {
     dialect: 'postgres',
     pool,
     async get(sql, params = []) {
-      const args = Array.isArray(params) ? params : [params];
-      const res = await pool.query(normalizeSqlForPg(sql), args);
+      const res = await executeStatement(sql, params);
       return res.rows[0];
     },
     async all(sql, params = []) {
-      const args = Array.isArray(params) ? params : [params];
-      const res = await pool.query(normalizeSqlForPg(sql), args);
+      const res = await executeStatement(sql, params);
       return res.rows;
     },
     async run(sql, params = []) {
-      const args = Array.isArray(params) ? params : [params];
-      let query = normalizeSqlForPg(sql);
-      if (/INSERT\s+OR\s+IGNORE\s+INTO/i.test(sql) && !/ON\s+CONFLICT/i.test(query)) {
-        query = query.replace(/;\s*$/, '') + ' ON CONFLICT DO NOTHING';
-      }
-      const res = await pool.query(query, args);
+      const res = await executeStatement(sql, params);
       return {
         changes: res.rowCount ?? 0,
         lastID: res.rows?.[0]?.id,
       };
     },
     async exec(sql) {
-      await pool.query(normalizeSqlForPg(sql));
+      await executeStatement(sql);
     },
   };
 }
+
+
 
 async function ensureSchemaAndSeed(db) {
   if (db.dialect === 'postgres') {
